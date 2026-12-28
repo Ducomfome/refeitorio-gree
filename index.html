@@ -565,6 +565,45 @@
     }
     .nota-baixa-dica[hidden] { display: none; }
 
+    .motivo-nota-wrap {
+      margin-top: 11px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: #fff7ed;
+      border: 1.5px solid #fdba74;
+      animation: slideUp 0.18s var(--ease-out);
+    }
+    .motivo-nota-wrap[hidden] { display: none; }
+    .motivo-nota-wrap.invalido {
+      background: #fef2f2;
+      border-color: var(--err);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.12);
+    }
+    .motivo-nota-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 800;
+      color: #9a3412;
+      margin-bottom: 6px;
+    }
+    .motivo-nota-wrap.invalido .motivo-nota-label { color: var(--err); }
+    .motivo-nota-input {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1.5px solid #fdba74;
+      border-radius: 10px;
+      background: #ffffff;
+      font-size: 15px;
+      color: var(--text);
+      resize: vertical;
+    }
+    .motivo-nota-input:focus {
+      outline: none;
+      border-color: var(--orange);
+      box-shadow: 0 0 0 3px rgba(232, 93, 26, 0.15);
+    }
+
     /* ===== FOTOS ===== */
     .foto-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .upload-box {
@@ -1356,6 +1395,11 @@
                 ${STAR_SVG}
                 <span class="star-num">${n}</span>
               </button>`).join("")}
+          </div>
+          <div class="motivo-nota-wrap" id="wrap-motivo-${item.key}" hidden>
+            <label class="motivo-nota-label" for="motivo-${item.key}">O que aconteceu em ${item.titulo}? <span class="req" aria-hidden="true">*</span></label>
+            <textarea class="motivo-nota-input" id="motivo-${item.key}" placeholder="Conte o motivo da nota baixa (ex.: temperatura, sabor, qualidade, falta de item)..." aria-describedby="err-motivo-${item.key}" oninput="limparErroCampo('motivo-${item.key}')"></textarea>
+            <div class="campo-erro" id="err-motivo-${item.key}" role="alert" hidden></div>
           </div>`;
         container.appendChild(div);
       });
@@ -1384,9 +1428,18 @@
       const clr = document.getElementById("clr-" + key);
       if (clr) clr.hidden = !valor;
 
+      const motivoWrap = document.getElementById("wrap-motivo-" + key);
+      const motivoInput = document.getElementById("motivo-" + key);
+      const exigeMotivo = Boolean(valor) && Number(valor) <= 3;
+      if (motivoWrap) motivoWrap.hidden = !exigeMotivo;
+      if (!exigeMotivo) {
+        limparErroCampo("motivo-" + key);
+        if (motivoInput && !valor) motivoInput.value = "";
+      }
+
       atualizarProgressoNotas();
       if (valor) limparErroCampo("avNotas");
-      const temBaixa = Object.values(notasSelecionadas).some(v => v !== "" && Number(v) <= 2);
+      const temBaixa = Object.values(notasSelecionadas).some(v => v !== "" && Number(v) <= 3);
       document.getElementById("dicaNotaBaixa").hidden = !temBaixa;
     }
 
@@ -1526,13 +1579,38 @@
 
       const setor = document.getElementById("avSetor").value.trim();
       const turnoEl = document.querySelector('input[name="avTurno"]:checked');
-      const temNota = Object.values(notasSelecionadas).some(v => v !== "");
+      const visiveis = turnoEl ? obterItensVisiveisPorTurno(turnoEl.value) : [];
+      const temNota = visiveis.some(i => notasSelecionadas[i.key] !== "");
 
       const erros = [];
       if (!setor) { setErroCampo("avSetor", "Informe ou escolha o seu Setor."); erros.push("avSetor"); }
       if (!turnoEl) { setErroCampo("avTurno", "Selecione o seu Turno."); erros.push("avTurno"); }
       if (!temNota) { setErroCampo("avNotas", "Avalie pelo menos um item com 1 a 5 estrelas."); erros.push("avNotas"); }
+
+      const motivosPorItem = {};
+      const linhasMotivos = [];
+      visiveis.forEach(item => {
+        const nota = notasSelecionadas[item.key];
+        if (nota !== "" && Number(nota) <= 3) {
+          const inp = document.getElementById("motivo-" + item.key);
+          const txt = inp ? inp.value.trim() : "";
+          if (txt.length < 3) {
+            setErroCampo("motivo-" + item.key, `Explique o motivo da nota ${nota} em ${item.titulo}.`);
+            erros.push("motivo-" + item.key);
+          } else {
+            motivosPorItem[item.key] = txt;
+            const rotulo = item.key === "lanche" ? labelLanchePorTurno(turnoEl.value) : item.titulo;
+            linhasMotivos.push(`[${rotulo} · ${nota}★] ${txt}`);
+          }
+        }
+      });
       if (erros.length) { focarPrimeiroErro(erros[0]); return; }
+
+      const sugLivre = document.getElementById("avSugestao").value.trim();
+      const sugestaoFinal = [
+        ...linhasMotivos,
+        ...(sugLivre ? [sugLivre] : [])
+      ].join("\n");
 
       salvarPerfilLocal(setor, turnoEl.value);
       enviandoForm = true;
@@ -1548,10 +1626,15 @@
           setor,
           turno: turnoEl.value,
           ...notasSelecionadas,
-          sugestao: document.getElementById("avSugestao").value.trim()
+          motivos: motivosPorItem,
+          sugestao: sugestaoFinal
         }, 25000);
         form.reset();
-        ITENS_AVALIACAO.forEach(i => definirNota(i.key, ""));
+        ITENS_AVALIACAO.forEach(i => {
+          definirNota(i.key, "");
+          const inp = document.getElementById("motivo-" + i.key);
+          if (inp) inp.value = "";
+        });
         restaurarPerfilLocal();
         mostrarSucesso("Avaliação registrada!", "Obrigado por contribuir para a melhoria da alimentação na Gree.", "");
       } catch (err) {
