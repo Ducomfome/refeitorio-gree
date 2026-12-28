@@ -2,32 +2,43 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#0b2853">
   <title>GREE — Avaliação e Ocorrências | V.V Refeições</title>
   <link rel="icon" type="image/jpeg" href="logo-gree.jpg">
   <style>
     :root {
-      --navy: #0b2853;
+      --navy: #071e3d;
+      --navy-mid: #0b2853;
       --blue: #004b93;
       --blue-light: #0d6ebd;
       --blue-soft: #eaf3fc;
       --orange: #e85d1a;
-      --orange-dark: #c94c10;
+      --orange-dark: #c2410c;
       --orange-soft: #fff2eb;
-      --star: #f59e0b;
-      --star-bg: #fffbeb;
+
+      --rate-1: #dc2626; --rate-1-bg: #fef2f2; --rate-1-bd: #fca5a5; --rate-1-tx: #991b1b;
+      --rate-2: #ea580c; --rate-2-bg: #fff7ed; --rate-2-bd: #fdba74; --rate-2-tx: #9a3412;
+      --rate-3: #d97706; --rate-3-bg: #fffbeb; --rate-3-bd: #fcd34d; --rate-3-tx: #92400e;
+      --rate-4: #16a34a; --rate-4-bg: #f0fdf4; --rate-4-bd: #86efac; --rate-4-tx: #166534;
+      --rate-5: #15803d; --rate-5-bg: #ecfdf5; --rate-5-bd: #34d399; --rate-5-tx: #065f46;
+
       --ok: #15803d;
       --ok-soft: #dcfce7;
       --err: #b91c1c;
-      --err-soft: #fee2e2;
+      --err-soft: #fef2f2;
       --bg: #eef2f7;
       --card: #ffffff;
       --text: #0f172a;
-      --muted: #5a6b82;
-      --border: #d7e0eb;
-      --radius: 18px;
-      --shadow-sm: 0 2px 10px rgba(11, 40, 83, 0.06);
-      --shadow-md: 0 10px 28px rgba(11, 40, 83, 0.10);
+      --muted: #475569;
+      --border: #cbd5e1;
+      --border-soft: #e2e8f0;
+      --radius-card: 20px;
+      --radius-ctrl: 12px;
+      --header-h: 66px;
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --shadow-sm: 0 2px 8px rgba(7, 30, 61, 0.05), 0 1px 2px rgba(7, 30, 61, 0.04);
+      --shadow-md: 0 12px 28px rgba(7, 30, 61, 0.11), 0 2px 6px rgba(7, 30, 61, 0.05);
     }
 
     * {
@@ -38,26 +49,39 @@
 
     body {
       margin: 0;
-      padding: 0 0 56px;
+      padding: 0 0 calc(44px + env(safe-area-inset-bottom, 0px));
       min-height: 100vh;
       background:
-        radial-gradient(circle at 12% 0%, rgba(0, 75, 147, 0.10), transparent 38%),
-        radial-gradient(circle at 92% 8%, rgba(232, 93, 26, 0.08), transparent 32%),
+        radial-gradient(circle at 10% 0%, rgba(0, 75, 147, 0.10), transparent 40%),
+        radial-gradient(circle at 92% 6%, rgba(232, 93, 26, 0.08), transparent 34%),
         var(--bg);
       color: var(--text);
       line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      font-variant-numeric: tabular-nums;
     }
 
-    /* Barra superior fixa com logo GREE ADM */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* ===== TOPBAR ===== */
     .brand-bar {
-      background: rgba(255, 255, 255, 0.94);
+      background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
       z-index: 40;
     }
-
     .brand-bar-inner {
       max-width: 580px;
       margin: 0 auto;
@@ -66,25 +90,40 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      min-height: var(--header-h);
     }
-
     .brand-logo-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 11px;
       cursor: pointer;
       border: none;
       background: transparent;
-      padding: 0;
+      padding: 2px 0;
     }
-
-    .brand-logo {
+    .brand-squircle {
+      width: 44px;
       height: 44px;
-      width: auto;
-      display: block;
-      object-fit: contain;
+      border-radius: 12px;
+      background: #ffffff;
+      border: 1px solid rgba(11, 40, 83, 0.10);
+      box-shadow: 0 2px 6px rgba(11, 40, 83, 0.08);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-
+    .brand-logo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.16);
+      display: block;
+    }
+    .brand-titles { display: flex; flex-direction: column; text-align: left; line-height: 1.15; }
+    .brand-name { font-size: 16px; font-weight: 800; color: var(--navy-mid); letter-spacing: -0.02em; }
+    .brand-sub { font-size: 11.5px; font-weight: 600; color: var(--muted); }
     .brand-pill {
       display: inline-flex;
       align-items: center;
@@ -92,27 +131,21 @@
       padding: 5px 11px;
       border-radius: 999px;
       background: var(--blue-soft);
-      color: var(--navy);
+      color: var(--navy-mid);
       font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
       white-space: nowrap;
     }
-
-    .brand-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--orange);
-    }
+    .brand-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--orange); }
 
     .container {
       max-width: 580px;
       margin: 0 auto;
-      padding: 18px 14px 0;
+      padding: 16px 14px 0;
     }
 
-    /* Hero Banner */
+    /* ===== HERO ===== */
     .hero {
       position: relative;
       overflow: hidden;
@@ -120,314 +153,345 @@
       color: #ffffff;
       padding: 24px 22px 26px;
       border-radius: 22px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       box-shadow: var(--shadow-md);
+      transition: padding 0.2s var(--ease-out);
     }
-
+    .hero.compacto { padding: 16px 18px 18px; margin-bottom: 12px; }
     .hero::before {
       content: "";
       position: absolute;
-      inset: auto -40px -65px auto;
+      inset: auto -40px -68px auto;
       width: 210px;
       height: 210px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.07);
       pointer-events: none;
     }
-
     .hero::after {
       content: "";
       position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      left: 0; right: 0; bottom: 0;
       height: 5px;
-      background: linear-gradient(90deg, var(--orange) 0%, #fb923c 55%, rgba(255,255,255,0.25) 100%);
+      background: linear-gradient(90deg, var(--orange) 0%, #fb923c 55%, rgba(255,255,255,0.22) 100%);
     }
-
-    .hero-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #dbeafe;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 10px;
-    }
-
     .hero h1 {
-      margin: 0 0 6px;
+      margin: 0 0 5px;
       font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
+    .hero.compacto h1 { font-size: 19px; margin-bottom: 3px; }
+    .hero p { margin: 0; font-size: 14px; color: rgba(255, 255, 255, 0.9); }
+    .hero.compacto p { font-size: 13px; }
+    .hero h1:focus { outline: none; }
 
-    .hero p {
-      margin: 0;
-      font-size: 14px;
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 460px;
-    }
-
-    /* Transição de telas */
+    /* ===== TELAS ===== */
     .tela { display: none; }
-    .tela.ativa { display: block; animation: slideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tela.ativa { display: block; animation: slideUp 0.22s var(--ease-out); }
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(10px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Cartões da Home */
+    /* ===== HOME CARDS ===== */
     .menu-grid { display: grid; gap: 14px; }
-
     .choice-card {
       position: relative;
       width: 100%;
       text-align: left;
       background: var(--card);
-      border: 1.5px solid #e2e8f0;
-      border-radius: 20px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: var(--radius-card);
       padding: 20px;
       cursor: pointer;
       display: flex;
       align-items: center;
       gap: 16px;
       box-shadow: var(--shadow-sm);
-      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s var(--ease-out), border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
     }
-
-    .choice-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-md);
-    }
-
     .choice-card:active { transform: scale(0.99); }
-
-    .choice-card.aval:hover, .choice-card.aval:focus-visible {
-      border-color: var(--blue);
-      outline: none;
-    }
-
-    .choice-card.ocor:hover, .choice-card.ocor:focus-visible {
-      border-color: var(--orange);
-      outline: none;
-    }
-
+    .choice-card.aval:focus-visible { border-color: var(--blue); outline: 2px solid var(--blue); outline-offset: 2px; }
+    .choice-card.ocor:focus-visible { border-color: var(--orange); outline: 2px solid var(--orange); outline-offset: 2px; }
     .choice-icon {
-      width: 60px;
-      height: 60px;
+      width: 58px; height: 58px;
       border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
     }
-
-    .choice-card.aval .choice-icon {
-      background: linear-gradient(145deg, var(--blue-soft), #dbeafe);
-      color: var(--blue);
-    }
-
-    .choice-card.ocor .choice-icon {
-      background: linear-gradient(145deg, var(--orange-soft), #ffedd5);
-      color: var(--orange);
-    }
-
-    .choice-tag {
-      display: inline-block;
-      font-size: 10.5px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 2px 8px;
-      border-radius: 999px;
-      margin-bottom: 5px;
-    }
-
-    .choice-card.aval .choice-tag { background: var(--blue-soft); color: var(--blue); }
-    .choice-card.ocor .choice-tag { background: var(--orange-soft); color: var(--orange-dark); }
-
-    .choice-title {
-      font-size: 17.5px;
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 3px;
-    }
-
-    .choice-desc {
-      font-size: 13.5px;
-      color: var(--muted);
-      line-height: 1.4;
-    }
-
+    .choice-card.aval .choice-icon { background: linear-gradient(145deg, var(--blue-soft), #dbeafe); color: var(--blue); }
+    .choice-card.ocor .choice-icon { background: linear-gradient(145deg, var(--orange-soft), #ffedd5); color: var(--orange); }
+    .choice-title { font-size: 17.5px; font-weight: 800; color: var(--navy-mid); margin-bottom: 3px; letter-spacing: -0.01em; }
+    .choice-desc { font-size: 13.5px; color: var(--muted); }
     .choice-arrow {
       margin-left: auto;
-      width: 34px;
-      height: 34px;
+      width: 34px; height: 34px;
       border-radius: 50%;
       background: #f1f5f9;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      color: var(--navy-mid);
+      display: flex; align-items: center; justify-content: center;
       flex-shrink: 0;
-      font-size: 18px;
-      font-weight: 700;
-      transition: background 0.15s, color 0.15s;
+      font-size: 20px; font-weight: 700;
+      transition: background-color 0.15s var(--ease-out), color 0.15s var(--ease-out);
     }
 
-    .choice-card.aval:hover .choice-arrow { background: var(--blue); color: #fff; }
-    .choice-card.ocor:hover .choice-arrow { background: var(--orange); color: #fff; }
-
-    /* Faixa de destaque info */
-    .trust-row {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .trust-item {
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 10px 8px;
-      text-align: center;
-      font-size: 11.5px;
-      color: var(--muted);
-      font-weight: 600;
-    }
-
-    .trust-item strong {
-      display: block;
-      font-size: 13px;
-      color: var(--navy);
-      margin-bottom: 2px;
-    }
-
-    /* Botão voltar */
+    /* ===== VOLTAR & CARDS ===== */
     .btn-voltar {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       background: #ffffff;
-      color: var(--navy);
+      color: var(--navy-mid);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 9px 14px;
+      border-radius: var(--radius-ctrl);
+      padding: 8px 14px;
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
       margin-bottom: 12px;
-      min-height: 42px;
+      min-height: 44px;
       box-shadow: var(--shadow-sm);
     }
-
-    .btn-voltar:hover { background: #f8fafc; }
-
-    /* Cards de formulário */
     .card {
       background: var(--card);
-      border-radius: var(--radius);
+      border-radius: var(--radius-card);
       padding: 18px;
       margin-bottom: 14px;
       box-shadow: var(--shadow-sm);
-      border: 1px solid #e2e8f0;
+      border: 1px solid var(--border-soft);
+      scroll-margin-top: calc(var(--header-h) + 14px);
+    }
+    .card-sem-pad { padding: 0; overflow: hidden; }
+    .card.invalido { border-color: var(--err); box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.10); }
+
+    .memoria-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 14px;
+      border-radius: 10px;
+      background: var(--ok-soft);
+      color: var(--ok);
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .memoria-banner[hidden] { display: none; }
+    .btn-link-limpar {
+      border: none;
+      background: transparent;
+      color: var(--navy-mid);
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 4px 6px;
+      min-height: 32px;
     }
 
-    .card-sem-pad { padding: 0; overflow: hidden; }
-
     .section-head {
-      padding: 14px 18px;
+      padding: 14px 16px;
       background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
-
-    .section-head strong { font-size: 14px; color: var(--navy); }
+    .section-head strong { font-size: 14px; color: var(--navy-mid); }
     .progress-pill {
       font-size: 11.5px;
-      font-weight: 700;
+      font-weight: 800;
       color: var(--blue);
       background: var(--blue-soft);
-      padding: 3px 10px;
+      padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
 
-    .campo { margin-bottom: 16px; }
+    /* ===== CAMPOS ===== */
+    .campo {
+      margin-bottom: 16px;
+      scroll-margin-top: calc(var(--header-h) + 14px);
+    }
     .campo:last-child { margin-bottom: 0; }
-    .label { display: block; font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 7px; }
-    .hint { font-size: 12.5px; color: var(--muted); margin: -3px 0 9px; }
+    .label { display: block; font-size: 14px; font-weight: 700; color: var(--navy-mid); margin-bottom: 8px; }
     .req { color: var(--orange); margin-left: 2px; }
 
-    input[type="text"], select, textarea {
+    input[type="text"], textarea {
       width: 100%;
       padding: 12px 14px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
-      font-size: 15px;
+      border-radius: var(--radius-ctrl);
+      font-size: 16px; /* evita auto-zoom no iOS Safari */
       color: var(--text);
       background: #fdfefe;
       min-height: 48px;
-      transition: border-color 0.15s, box-shadow 0.15s;
+      transition: border-color 0.15s var(--ease-out), box-shadow 0.15s var(--ease-out);
     }
-
-    input[type="text"]:focus, select:focus, textarea:focus {
+    input[type="text"]:focus, textarea:focus {
       outline: none;
       border-color: var(--blue);
       box-shadow: 0 0 0 3px rgba(0, 75, 147, 0.14);
       background: #ffffff;
     }
+    textarea { min-height: 104px; resize: vertical; }
 
-    textarea { min-height: 102px; resize: vertical; }
+    .campo.invalido input[type="text"],
+    .campo.invalido textarea {
+      border-color: var(--err);
+      background: #fffafa;
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.11);
+    }
+    .campo.invalido .chips-group-box {
+      border-radius: 13px;
+      box-shadow: 0 0 0 2.5px rgba(185, 28, 28, 0.35);
+    }
+    .campo-erro {
+      margin-top: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--err);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .campo-erro[hidden] { display: none; }
 
-    /* Chips */
-    .chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .chips.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    /* Chips de Setor */
+    .setor-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+    .setor-chip {
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: #334155;
+      border-radius: 999px;
+      padding: 6px 12px;
+      min-height: 36px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.12s var(--ease-out), border-color 0.12s var(--ease-out), color 0.12s var(--ease-out);
+    }
+    .setor-chip.ativo {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+      color: #ffffff;
+    }
+    .setor-custom-note {
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ok);
+    }
+    .setor-custom-note[hidden] { display: none; }
+
+    /* Chips de Turno (3 colunas) */
+    .chips { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .chip-label { position: relative; display: block; cursor: pointer; }
     .chip-label input { position: absolute; opacity: 0; width: 1px; height: 1px; }
     .chip-pill {
       display: flex;
       align-items: center;
       justify-content: center;
-      min-height: 46px;
-      padding: 8px 10px;
+      gap: 5px;
+      min-height: 48px;
+      padding: 8px 8px;
       border: 1.5px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-ctrl);
       font-size: 13.5px;
       font-weight: 700;
       color: #334155;
       background: #f8fafc;
       text-align: center;
-      transition: all 0.14s ease;
+      transition: background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out), color 0.14s var(--ease-out), box-shadow 0.14s var(--ease-out);
     }
-
     .chip-label input:focus-visible + .chip-pill { outline: 2px solid var(--blue); outline-offset: 2px; }
     .chip-label input:checked + .chip-pill {
-      background: var(--navy);
-      border-color: var(--navy);
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
       color: #ffffff;
       box-shadow: 0 4px 12px rgba(11, 40, 83, 0.22);
     }
-    .chip-label[data-grav="Baixa"] input:checked + .chip-pill { background: #15803d; border-color: #15803d; }
-    .chip-label[data-grav="Média"] input:checked + .chip-pill { background: #d97706; border-color: #d97706; }
-    .chip-label[data-grav="Alta"] input:checked + .chip-pill { background: #dc2626; border-color: #dc2626; }
 
-    /* Estrelas */
-    .rating-card { padding: 16px 18px; border-bottom: 1px solid #eef2f7; }
+    /* Cards visuais de Refeição e Categoria */
+    .refeicao-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    @media (max-width: 360px) { .refeicao-grid { grid-template-columns: repeat(2, 1fr); } }
+    .refeicao-pill {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      min-height: 54px;
+      padding: 8px 6px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      background: #f8fafc;
+      color: #334155;
+      font-size: 12px;
+      font-weight: 700;
+      text-align: center;
+      transition: all 0.14s var(--ease-out);
+    }
+    .chip-label input:checked + .refeicao-pill {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: var(--navy-mid);
+      box-shadow: 0 3px 10px rgba(0, 75, 147, 0.16);
+    }
+
+    .cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cat-label.full { grid-column: 1 / -1; }
+    .cat-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 52px;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-ctrl);
+      background: #f8fafc;
+      color: #1e293b;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.25;
+      transition: all 0.14s var(--ease-out);
+    }
+    .cat-ico { width: 20px; height: 20px; color: var(--muted); flex-shrink: 0; }
+    .chip-label input:focus-visible + .cat-pill,
+    .chip-label input:focus-visible + .refeicao-pill { outline: 2px solid var(--orange); outline-offset: 2px; }
+    .chip-label input:checked + .cat-pill {
+      background: var(--orange-soft);
+      border-color: var(--orange);
+      color: var(--navy-mid);
+      box-shadow: 0 3px 10px rgba(232, 93, 26, 0.16);
+    }
+    .chip-label input:checked + .cat-pill .cat-ico { color: var(--orange); }
+
+    /* ===== ESTRELAS 1–5 PROGRESSIVAS (GRID 5 COLUNAS) ===== */
+    .rating-card {
+      padding: 15px 16px;
+      border-bottom: 1px solid var(--border-soft);
+      border-left: 4px solid transparent;
+      transition: background-color 0.15s var(--ease-out), border-color 0.15s var(--ease-out);
+    }
     .rating-card:last-child { border-bottom: none; }
-    .rating-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
-    .rating-title { font-size: 14.5px; font-weight: 700; color: var(--navy); }
+    .rating-card[data-nota="1"] { border-left-color: var(--rate-1); background: rgba(254, 242, 242, 0.45); }
+    .rating-card[data-nota="2"] { border-left-color: var(--rate-2); background: rgba(255, 247, 237, 0.45); }
+    .rating-card[data-nota="3"] { border-left-color: var(--rate-3); background: rgba(255, 251, 235, 0.45); }
+    .rating-card[data-nota="4"] { border-left-color: var(--rate-4); background: rgba(240, 253, 244, 0.45); }
+    .rating-card[data-nota="5"] { border-left-color: var(--rate-5); background: rgba(236, 253, 245, 0.55); }
+
+    .rating-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .rating-title { font-size: 14.5px; font-weight: 700; color: var(--navy-mid); display: inline-flex; align-items: center; gap: 6px; }
+    .rating-meta { display: inline-flex; align-items: center; gap: 8px; }
     .rating-badge {
       font-size: 11.5px;
       font-weight: 700;
@@ -437,53 +501,80 @@
       color: var(--muted);
       white-space: nowrap;
     }
-    .rating-badge.ativo { background: #fef3c7; color: #92400e; }
+    .rating-badge.nota-1 { background: #fee2e2; color: var(--rate-1-tx); }
+    .rating-badge.nota-2 { background: #ffedd5; color: var(--rate-2-tx); }
+    .rating-badge.nota-3 { background: #fef3c7; color: var(--rate-3-tx); }
+    .rating-badge.nota-4 { background: #dcfce7; color: var(--rate-4-tx); }
+    .rating-badge.nota-5 { background: #d1fae5; color: var(--rate-5-tx); }
 
-    .stars-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .stars { display: inline-flex; gap: 6px; }
-    .star-btn {
-      width: 48px;
-      height: 48px;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      background: #f8fafc;
-      font-size: 26px;
-      line-height: 1;
-      color: #cbd5e1;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 0.12s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
-    }
-    .star-btn.preenchida {
-      color: var(--star);
-      background: var(--star-bg);
-      border-color: #fcd34d;
-      box-shadow: 0 2px 8px rgba(245, 158, 11, 0.22);
-    }
-    .star-btn:active { transform: scale(0.9); }
     .btn-limpar-nota {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 600;
+      font-size: 11.5px;
+      font-weight: 700;
       cursor: pointer;
-      padding: 6px 8px;
-      border-radius: 8px;
+      padding: 3px 6px;
       text-decoration: underline;
     }
+    .btn-limpar-nota[hidden] { display: none; }
 
-    /* Upload de fotos */
+    .stars {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 7px;
+      width: 100%;
+    }
+    .star-btn {
+      width: 100%;
+      height: 52px;
+      border: 1.5px solid var(--border-soft);
+      border-radius: 13px;
+      background: #f8fafc;
+      color: #cbd5e1;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 0;
+      transition: transform 0.14s var(--ease-out), background-color 0.14s var(--ease-out), border-color 0.14s var(--ease-out), color 0.14s var(--ease-out);
+    }
+    .star-btn svg { width: 24px; height: 24px; fill: currentColor; }
+    .star-num { font-size: 10px; font-weight: 800; color: #94a3b8; line-height: 1; }
+    .star-btn:active { transform: scale(0.92); }
+    .star-btn:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+    .rating-card[data-nota="1"] .star-btn.preenchida { color: var(--rate-1); background: var(--rate-1-bg); border-color: var(--rate-1-bd); }
+    .rating-card[data-nota="2"] .star-btn.preenchida { color: var(--rate-2); background: var(--rate-2-bg); border-color: var(--rate-2-bd); }
+    .rating-card[data-nota="3"] .star-btn.preenchida { color: var(--rate-3); background: var(--rate-3-bg); border-color: var(--rate-3-bd); }
+    .rating-card[data-nota="4"] .star-btn.preenchida { color: var(--rate-4); background: var(--rate-4-bg); border-color: var(--rate-4-bd); }
+    .rating-card[data-nota="5"] .star-btn.preenchida { color: var(--rate-5); background: var(--rate-5-bg); border-color: var(--rate-5-bd); }
+    .rating-card[data-nota] .star-btn.preenchida .star-num { color: currentColor; }
+
+    .nota-baixa-dica {
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      color: #9a3412;
+      font-size: 12.5px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    .nota-baixa-dica[hidden] { display: none; }
+
+    /* ===== FOTOS ===== */
+    .foto-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
     .upload-box {
       border: 2px dashed #b6c6d9;
       border-radius: 14px;
-      padding: 18px 14px;
+      padding: 16px 12px;
       text-align: center;
       background: linear-gradient(180deg, #f8fbff 0%, #f1f5f9 100%);
     }
-    .upload-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 12px; }
+    .upload-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
     .btn-foto {
       display: inline-flex;
       align-items: center;
@@ -499,29 +590,44 @@
       min-height: 46px;
     }
     .btn-foto.primario { background: var(--blue); color: #ffffff; }
-    .compress-info { margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 600; }
+    .foto-status { margin-top: 10px; font-size: 12.5px; color: var(--muted); font-weight: 700; }
+
     .fotos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
-    .foto-item { position: relative; border-radius: 12px; overflow: hidden; border: 1px solid #cbd5e1; background: #fff; }
-    .foto-item img { width: 100%; height: 90px; object-fit: cover; display: block; }
-    .foto-size { font-size: 10.5px; color: var(--muted); text-align: center; padding: 3px 4px; background: #f8fafc; font-weight: 600; }
+    .foto-item {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #f1f5f9;
+    }
+    .foto-item img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .foto-idx {
+      position: absolute; top: 6px; left: 6px;
+      background: rgba(7, 30, 61, 0.78); color: #fff;
+      font-size: 10.5px; font-weight: 800; padding: 2px 7px; border-radius: 999px;
+    }
     .btn-remover-foto {
-      position: absolute;
-      top: 5px;
-      right: 5px;
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      border: none;
-      background: rgba(11, 40, 83, 0.85);
-      color: #fff;
-      font-size: 15px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      position: absolute; top: 4px; right: 4px;
+      width: 30px; height: 30px;
+      border-radius: 50%; border: none;
+      background: rgba(7, 30, 61, 0.85); color: #fff;
+      font-size: 17px; line-height: 1; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .btn-remover-foto::after { content: ""; position: absolute; inset: -7px; } /* toque >= 44px */
+
+    .foto-add-tile {
+      aspect-ratio: 1 / 1;
+      border: 2px dashed #94a3b8;
+      border-radius: 14px;
+      background: #f8fafc;
+      color: var(--blue);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+      font-size: 12px; font-weight: 800; cursor: pointer;
     }
 
-    /* Botão principal */
+    /* ===== BOTÃO PRINCIPAL & ALERTA ===== */
     .btn-enviar {
       width: 100%;
       padding: 15px;
@@ -530,83 +636,147 @@
       font-size: 16px;
       font-weight: 800;
       color: #ffffff;
-      background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%);
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--blue) 100%);
       cursor: pointer;
       min-height: 54px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
       box-shadow: 0 8px 20px rgba(0, 75, 147, 0.28);
-      transition: transform 0.12s, filter 0.15s;
+      transition: transform 0.12s var(--ease-out), filter 0.14s var(--ease-out);
     }
     .btn-enviar.ocor {
       background: linear-gradient(135deg, var(--orange-dark) 0%, var(--orange) 100%);
       box-shadow: 0 8px 20px rgba(232, 93, 26, 0.28);
     }
-    .btn-enviar:hover:not(:disabled) { filter: brightness(1.04); transform: translateY(-1px); }
     .btn-enviar:active:not(:disabled) { transform: scale(0.99); }
     .btn-enviar:disabled { background: #94a3b8; box-shadow: none; cursor: not-allowed; }
 
+    .spinner {
+      width: 18px; height: 18px;
+      border: 2.5px solid rgba(255, 255, 255, 0.35);
+      border-top-color: #ffffff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
     .alerta { margin-top: 12px; padding: 12px 14px; border-radius: 12px; font-size: 13.5px; font-weight: 600; display: none; }
     .alerta.erro { display: block; background: var(--err-soft); color: var(--err); border: 1px solid #fecaca; }
-    .alerta.info { display: block; background: var(--blue-soft); color: var(--navy); border: 1px solid #bfdbfe; }
+    .alerta.info { display: block; background: var(--blue-soft); color: var(--navy-mid); border: 1px solid #bfdbfe; }
 
-    /* Sucesso */
-    .sucesso-box { text-align: center; padding: 34px 22px; }
+    /* ===== SUCESSO & PROTOCOLO ===== */
+    .sucesso-box { text-align: center; padding: 34px 20px; }
     .sucesso-icone {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--ok-soft);
-      color: var(--ok);
-      font-size: 36px;
-      font-weight: 800;
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ok-soft); color: var(--ok);
+      font-size: 36px; font-weight: 800;
       margin: 0 auto 14px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       box-shadow: 0 8px 20px rgba(21, 128, 61, 0.18);
     }
-    .protocolo-tag {
-      display: inline-block;
-      margin: 10px 0 14px;
-      padding: 9px 18px;
-      border-radius: 12px;
+    .protocolo-card {
+      margin: 16px auto 6px;
+      padding: 14px;
+      border-radius: 16px;
       background: var(--blue-soft);
       border: 1.5px solid #bfdbfe;
-      color: var(--navy);
+      max-width: 340px;
+    }
+    .protocolo-card[hidden] { display: none; }
+    .protocolo-label { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px; }
+    .protocolo-row { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; }
+    .protocolo-code {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: 0.05em;
+      font-size: 19px; font-weight: 800; color: var(--navy-mid); letter-spacing: 0.04em;
+    }
+    .btn-copiar-proto {
+      border: none; border-radius: 10px; padding: 8px 13px; min-height: 38px;
+      background: var(--navy-mid); color: #fff; font-size: 13px; font-weight: 700;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    }
+    .btn-copiar-proto.copiado { background: var(--ok); }
+    .protocolo-hint { margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+    /* ===== DIALOG NATIVO (DESCARTAR / ZOOM FOTO) ===== */
+    dialog.sheet-dialog {
+      border: none;
+      border-radius: 20px;
+      padding: 20px;
+      width: min(92vw, 380px);
+      box-shadow: 0 24px 60px rgba(7, 30, 61, 0.34);
+      color: var(--text);
+    }
+    dialog.sheet-dialog::backdrop {
+      background: rgba(7, 30, 61, 0.58);
+      backdrop-filter: blur(4px);
+    }
+    dialog.sheet-dialog h3 { margin: 0 0 6px; font-size: 17px; color: var(--navy-mid); }
+    dialog.sheet-dialog p { margin: 0 0 18px; font-size: 13.5px; color: var(--muted); }
+    .dialog-actions { display: grid; gap: 8px; }
+    .btn-dlg {
+      width: 100%; min-height: 46px; border-radius: 12px; font-size: 14.5px; font-weight: 800; cursor: pointer; border: none;
+    }
+    .btn-dlg.prim { background: var(--navy-mid); color: #fff; }
+    .btn-dlg.danger { background: var(--err-soft); color: var(--err); border: 1px solid #fecaca; }
+
+    dialog.foto-dialog {
+      border: none; border-radius: 16px; padding: 10px; max-width: 94vw; max-height: 90vh;
+      background: #0f172a; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+    dialog.foto-dialog::backdrop { background: rgba(2, 6, 23, 0.85); }
+    dialog.foto-dialog img { max-width: 88vw; max-height: 76vh; display: block; border-radius: 10px; }
+    .btn-close-zoom {
+      display: block; margin: 10px auto 2px; min-height: 42px; padding: 0 22px;
+      border-radius: 999px; border: none; background: rgba(255,255,255,0.18); color: #fff; font-weight: 700; cursor: pointer;
     }
 
-    .footer {
-      text-align: center;
-      margin-top: 24px;
-      font-size: 12px;
-      color: var(--muted);
+    @media (hover: hover) {
+      .choice-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+      .choice-card.aval:hover { border-color: var(--blue); }
+      .choice-card.ocor:hover { border-color: var(--orange); }
+      .choice-card.aval:hover .choice-arrow { background: var(--blue); color: #fff; }
+      .choice-card.ocor:hover .choice-arrow { background: var(--orange); color: #fff; }
+      .btn-voltar:hover { background: #f8fafc; }
+      .btn-enviar:hover:not(:disabled) { filter: brightness(1.05); transform: translateY(-1px); }
     }
-    .footer strong { color: var(--navy); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="brand-bar">
+  <div id="srStatus" class="sr-only" role="status" aria-live="polite"></div>
+
+  <header class="brand-bar">
     <div class="brand-bar-inner">
-      <button type="button" class="brand-logo-wrap" onclick="abrirTela('inicio')" aria-label="Voltar ao início">
-        <img src="logo-gree.jpg" alt="Logo GREE" class="brand-logo">
+      <button type="button" class="brand-logo-wrap" onclick="solicitarVoltarInicio()" aria-label="Voltar para a tela inicial">
+        <span class="brand-squircle">
+          <img src="logo-gree.jpg" alt="" class="brand-logo" width="44" height="44">
+        </span>
+        <span class="brand-titles">
+          <strong class="brand-name">GREE</strong>
+          <span class="brand-sub">Refeitório</span>
+        </span>
       </button>
-      <span class="brand-pill"><span class="brand-dot"></span>V.V Refeições</span>
+      <span class="brand-pill"><span class="brand-dot" aria-hidden="true"></span>V.V Refeições</span>
     </div>
-  </div>
+  </header>
 
   <main class="container">
-    <header class="hero">
-      <h1 id="headerTitulo">Avaliação &amp; Ocorrências</h1>
+    <header class="hero" id="heroBox">
+      <h1 id="headerTitulo" tabindex="-1">Avaliação &amp; Ocorrências</h1>
       <p id="headerSubtitulo">Escolha uma opção abaixo.</p>
     </header>
 
     <!-- TELA INICIAL -->
     <section id="telaInicio" class="tela ativa">
       <div class="menu-grid">
-        <button type="button" class="choice-card aval" onclick="abrirTela('avaliacao')">
+        <button type="button" class="choice-card aval" onclick="abrirTela('avaliacao', true)">
           <div class="choice-icon" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor">
               <path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/>
@@ -619,7 +789,7 @@
           <span class="choice-arrow" aria-hidden="true">›</span>
         </button>
 
-        <button type="button" class="choice-card ocor" onclick="abrirTela('ocorrencia')">
+        <button type="button" class="choice-card ocor" onclick="abrirTela('ocorrencia', true)">
           <div class="choice-icon" aria-hidden="true">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
@@ -638,38 +808,50 @@
 
     <!-- TELA AVALIAÇÃO -->
     <section id="telaAvaliacao" class="tela">
-      <button type="button" class="btn-voltar" onclick="voltarInicio('avaliacao')">← Voltar ao início</button>
+      <button type="button" class="btn-voltar" onclick="solicitarVoltarInicio()">← Voltar</button>
       <form id="formAvaliacao" novalidate>
         <div class="card">
-          <div class="campo">
-            <label class="label" for="avSetor">1. Qual seu Setor? <span class="req">*</span></label>
-            <input id="avSetor" type="text" placeholder="Ex.: Produção, Engenharia, Manutenção..." required>
+          <div class="memoria-banner" id="memAval" hidden>
+            <span>✓ Setor e turno lembrados</span>
+            <button type="button" class="btn-link-limpar" onclick="limparPerfilLocal()">Limpar</button>
           </div>
-          <div class="campo">
-            <span class="label">2. Qual seu Turno? <span class="req">*</span></span>
-            <div class="chips cols-3" role="radiogroup">
-              <label class="chip-label"><input type="radio" name="avTurno" value="Comercial" required><span class="chip-pill">Comercial</span></label>
-              <label class="chip-label"><input type="radio" name="avTurno" value="2º Turno"><span class="chip-pill">2º Turno</span></label>
-              <label class="chip-label"><input type="radio" name="avTurno" value="3º Turno"><span class="chip-pill">3º Turno</span></label>
+
+          <div class="campo" id="wrap-avSetor">
+            <label class="label" for="avSetor">Qual seu Setor? <span class="req" aria-hidden="true">*</span></label>
+            <input id="avSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Toque abaixo ou digite..." aria-describedby="err-avSetor" oninput="aoDigitarSetor('avSetor')">
+            <div class="setor-chips" id="chips-avSetor" role="group" aria-label="Sugestões de setor"></div>
+            <div class="setor-custom-note" id="custom-avSetor" hidden></div>
+            <div class="campo-erro" id="err-avSetor" role="alert" hidden></div>
+          </div>
+
+          <div class="campo" id="wrap-avTurno">
+            <span class="label">Qual seu Turno? <span class="req" aria-hidden="true">*</span></span>
+            <div class="chips chips-group-box" role="radiogroup" aria-label="Turno">
+              <label class="chip-label"><input type="radio" name="avTurno" value="Comercial" onchange="limparErroCampo('avTurno')"><span class="chip-pill">Comercial</span></label>
+              <label class="chip-label"><input type="radio" name="avTurno" value="2º Turno" onchange="limparErroCampo('avTurno')"><span class="chip-pill">2º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="avTurno" value="3º Turno" onchange="limparErroCampo('avTurno')"><span class="chip-pill">3º Turno</span></label>
             </div>
+            <div class="campo-erro" id="err-avTurno" role="alert" hidden></div>
           </div>
         </div>
 
-        <div class="card card-sem-pad">
+        <div class="card card-sem-pad" id="wrap-avNotas">
           <div class="section-head">
             <div>
               <strong>Avalie os itens utilizados</strong>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">1 = Ruim · 5 = Excelente (pule o que não utilizou)</div>
+              <div style="font-size:12px; color:var(--muted); margin-top:2px;">Pule os itens que não utilizou hoje</div>
             </div>
             <span class="progress-pill" id="progressoNotas">0 de 6</span>
           </div>
           <div id="listaEstrelas"></div>
+          <div style="padding:0 16px 12px;" class="campo-erro" id="err-avNotas" role="alert" hidden></div>
         </div>
 
         <div class="card">
           <div class="campo">
-            <label class="label" for="avSugestao">9. Sugestão ou Reclamação (opcional)</label>
-            <textarea id="avSugestao" placeholder="Elogios, sugestões de cardápio ou pontos de melhoria..."></textarea>
+            <label class="label" for="avSugestao">Sugestão ou Reclamação (opcional)</label>
+            <div class="nota-baixa-dica" id="dicaNotaBaixa" hidden>Se puder, conte abaixo o motivo da nota baixa para ajudarmos a melhorar.</div>
+            <textarea id="avSugestao" placeholder="Elogios, sugestões ou melhorias..."></textarea>
           </div>
         </div>
 
@@ -680,61 +862,70 @@
 
     <!-- TELA OCORRÊNCIA -->
     <section id="telaOcorrencia" class="tela">
-      <button type="button" class="btn-voltar" onclick="voltarInicio('ocorrencia')">← Voltar ao início</button>
+      <button type="button" class="btn-voltar" onclick="solicitarVoltarInicio()">← Voltar</button>
       <form id="formOcorrencia" novalidate>
         <div class="card">
-          <div class="campo">
-            <label class="label" for="ocSetor">Setor <span class="req">*</span></label>
-            <input id="ocSetor" type="text" placeholder="Ex.: Produção, Expedição, RH..." required>
+          <div class="memoria-banner" id="memOcor" hidden>
+            <span>✓ Setor e turno lembrados</span>
+            <button type="button" class="btn-link-limpar" onclick="limparPerfilLocal()">Limpar</button>
           </div>
+
+          <div class="campo" id="wrap-ocSetor">
+            <label class="label" for="ocSetor">Setor <span class="req" aria-hidden="true">*</span></label>
+            <input id="ocSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Toque abaixo ou digite..." aria-describedby="err-ocSetor" oninput="aoDigitarSetor('ocSetor')">
+            <div class="setor-chips" id="chips-ocSetor" role="group" aria-label="Sugestões de setor"></div>
+            <div class="setor-custom-note" id="custom-ocSetor" hidden></div>
+            <div class="campo-erro" id="err-ocSetor" role="alert" hidden></div>
+          </div>
+
+          <div class="campo" id="wrap-ocTurno">
+            <span class="label">Turno <span class="req" aria-hidden="true">*</span></span>
+            <div class="chips chips-group-box" role="radiogroup" aria-label="Turno da ocorrência">
+              <label class="chip-label"><input type="radio" name="ocTurno" value="Comercial" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">Comercial</span></label>
+              <label class="chip-label"><input type="radio" name="ocTurno" value="2º Turno" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">2º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="ocTurno" value="3º Turno" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">3º Turno</span></label>
+            </div>
+            <div class="campo-erro" id="err-ocTurno" role="alert" hidden></div>
+          </div>
+
           <div class="campo">
-            <span class="label">Turno <span class="req">*</span></span>
-            <div class="chips cols-3" role="radiogroup">
-              <label class="chip-label"><input type="radio" name="ocTurno" value="Comercial" required><span class="chip-pill">Comercial</span></label>
-              <label class="chip-label"><input type="radio" name="ocTurno" value="2º Turno"><span class="chip-pill">2º Turno</span></label>
-              <label class="chip-label"><input type="radio" name="ocTurno" value="3º Turno"><span class="chip-pill">3º Turno</span></label>
+            <span class="label">Refeição / Local</span>
+            <div class="refeicao-grid" role="radiogroup" aria-label="Refeição ou local">
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Desjejum"><span class="refeicao-pill"><span>Desjejum</span></span></label>
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Almoço" checked><span class="refeicao-pill"><span>Almoço</span></span></label>
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Lanche"><span class="refeicao-pill"><span>Lanche</span></span></label>
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Jantar"><span class="refeicao-pill"><span>Jantar</span></span></label>
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Área do Refeitório"><span class="refeicao-pill"><span>Refeitório</span></span></label>
+              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Outro"><span class="refeicao-pill"><span>Outro</span></span></label>
             </div>
           </div>
-          <div class="campo">
-            <label class="label" for="ocRefeicao">Refeição / Local</label>
-            <select id="ocRefeicao">
-              <option value="Almoço">Almoço</option>
-              <option value="Desjejum">Desjejum</option>
-              <option value="Lanche">Lanche</option>
-              <option value="Jantar">Jantar</option>
-              <option value="Área do Refeitório">Área do Refeitório</option>
-              <option value="Outro">Outro</option>
-            </select>
+
+          <div class="campo" id="wrap-ocCategoria">
+            <span class="label">Categoria <span class="req" aria-hidden="true">*</span></span>
+            <div class="cat-grid chips-group-box" role="radiogroup" aria-label="Categoria da ocorrência" id="catGrid"></div>
+            <div class="campo-erro" id="err-ocCategoria" role="alert" hidden></div>
           </div>
-          <div class="campo">
-            <label class="label" for="ocCategoria">Categoria <span class="req">*</span></label>
-            <select id="ocCategoria" required>
-              <option value="">Selecione uma categoria...</option>
-              <option value="Qualidade da Refeição">Qualidade da Refeição</option>
-              <option value="Corpo Estranho">Corpo Estranho</option>
-              <option value="Temperatura Inadequada">Temperatura Inadequada</option>
-              <option value="Higiene / Limpeza">Higiene / Limpeza</option>
-              <option value="Atendimento">Atendimento</option>
-              <option value="Falta de Alimento / Item">Falta de Alimento / Item</option>
-              <option value="Outro">Outro</option>
-            </select>
-          </div>
-          <div class="campo">
-            <label class="label" for="ocDescricao">O que aconteceu? <span class="req">*</span></label>
-            <textarea id="ocDescricao" placeholder="Descreva com detalhes (alimento, horário aproximado, bancada/linha)..." required></textarea>
+
+          <div class="campo" id="wrap-ocDescricao">
+            <label class="label" for="ocDescricao">O que aconteceu? <span class="req" aria-hidden="true">*</span></label>
+            <textarea id="ocDescricao" placeholder="Conte com detalhes (alimento, horário, local)..." aria-describedby="err-ocDescricao" oninput="limparErroCampo('ocDescricao')"></textarea>
+            <div class="campo-erro" id="err-ocDescricao" role="alert" hidden></div>
           </div>
         </div>
 
         <div class="card">
           <div class="campo">
-            <span class="label">Fotos da Ocorrência (opcional)</span>
-            <div class="upload-box">
-              <div style="font-size:13.5px; color:var(--muted);">Adicione até 10 fotos por ocorrência.</div>
+            <div class="foto-hdr">
+              <span class="label" style="margin:0;">Fotos (opcional)</span>
+              <span class="progress-pill" id="contadorFotos">0 / 10</span>
+            </div>
+            <div class="upload-box" id="uploadBox">
+              <div style="font-size:13.5px; color:var(--muted);">Adicione até 10 fotos</div>
               <div class="upload-actions">
                 <label class="btn-foto primario">📷 Tirar Foto<input id="inputCamera" type="file" accept="image/*" capture="environment" style="display:none"></label>
                 <label class="btn-foto">🖼️ Galeria<input id="inputGaleria" type="file" accept="image/*" multiple style="display:none"></label>
               </div>
-              <div id="infoCompressao" class="compress-info"></div>
+              <div id="infoFotos" class="foto-status"></div>
             </div>
             <div id="previewFotos" class="fotos-grid"></div>
           </div>
@@ -749,87 +940,319 @@
     <!-- TELA SUCESSO -->
     <section id="telaSucesso" class="tela">
       <div class="card sucesso-box">
-        <div class="sucesso-icone">✓</div>
-        <h2 id="sucessoTitulo" style="margin:0 0 8px; color:var(--navy);">Enviado com sucesso!</h2>
+        <div class="sucesso-icone" aria-hidden="true">✓</div>
+        <h2 id="sucessoTitulo" style="margin:0 0 8px; color:var(--navy-mid);">Enviado com sucesso!</h2>
         <p id="sucessoMsg" style="margin:0; color:var(--muted); font-size:14.5px;"></p>
-        <div id="sucessoProtocoloWrap" style="display:none;">
-          <div style="font-size:12px; color:var(--muted); margin-top:14px;">Guarde seu número de protocolo:</div>
-          <div id="sucessoProtocolo" class="protocolo-tag"></div>
+
+        <div id="sucessoProtocoloWrap" class="protocolo-card" hidden>
+          <div class="protocolo-label">Número do protocolo</div>
+          <div class="protocolo-row">
+            <code id="sucessoProtocolo" class="protocolo-code"></code>
+            <button type="button" id="btnCopiarProtocolo" class="btn-copiar-proto" onclick="copiarProtocolo()">Copiar</button>
+          </div>
+          <div class="protocolo-hint">Toque para copiar e guardar seu protocolo.</div>
         </div>
+
         <div style="margin-top:20px;">
-          <button type="button" class="btn-enviar" onclick="abrirTela('inicio')">Voltar ao Início</button>
+          <button type="button" class="btn-enviar" onclick="abrirTela('inicio', false)">Voltar ao Início</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- Dialog: confirmar descarte -->
+  <dialog id="modalDescartar" class="sheet-dialog">
+    <h3>Descartar preenchimento?</h3>
+    <p>Você começou a preencher este formulário. Se sair agora, os dados não enviados serão perdidos.</p>
+    <div class="dialog-actions">
+      <button type="button" class="btn-dlg prim" onclick="fecharModalDescartar()">Continuar preenchendo</button>
+      <button type="button" class="btn-dlg danger" onclick="confirmarDescarte()">Descartar e sair</button>
+    </div>
+  </dialog>
+
+  <!-- Dialog: zoom de foto -->
+  <dialog id="modalFoto" class="foto-dialog">
+    <img id="modalFotoImg" alt="Foto ampliada">
+    <button type="button" class="btn-close-zoom" onclick="document.getElementById('modalFoto').close()">Fechar</button>
+  </dialog>
+
   <script>
-    // ======== COLE AQUI A URL DO APP DA WEB DO APPS SCRIPT (TERMINA EM /exec) ========
     const API_URL = "https://script.google.com/macros/s/AKfycbwb5g531LI6f9uAu5TZtmIVAAo6JLXcvBZF_GdMM_V2yN1zw99oeodldl5zAMIBWmxK8w/exec";
-    // ================================================================================
+
+    const SETORES_GREE = [
+      "Produção", "Qualidade / CQ", "Logística", "Engenharia",
+      "Manutenção", "Expedição", "Tubulação", "Aletado",
+      "Embalagem", "RH", "Financeiro", "ADM"
+    ];
 
     const ITENS_AVALIACAO = [
-      { key: "desjejum",    titulo: "3. Desjejum" },
-      { key: "almoco",      titulo: "4. Almoço" },
-      { key: "lanche",      titulo: "5. Lanche" },
-      { key: "jantar",      titulo: "6. Jantar" },
-      { key: "atendimento", titulo: "7. Atendimento dos Funcionários" },
-      { key: "limpeza",     titulo: "8. Limpeza e Organização do Refeitório" }
+      { key: "desjejum",    titulo: "Desjejum" },
+      { key: "almoco",      titulo: "Almoço" },
+      { key: "lanche",      titulo: "Lanche" },
+      { key: "jantar",      titulo: "Jantar" },
+      { key: "atendimento", titulo: "Atendimento dos Funcionários" },
+      { key: "limpeza",     titulo: "Limpeza e Organização" }
     ];
-    const ROTULOS_NOTA = { 1: "1 · Ruim", 2: "2 · Abaixo", 3: "3 · Regular", 4: "4 · Bom", 5: "5 · Excelente" };
+
+    const CATEGORIAS_OCOR = [
+      { val: "Qualidade da Refeição",  label: "Qualidade",   ico: '<path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 8h10c0-3 2-5 2-8a7 7 0 0 0-7-7z"/><path d="M9 21h6"/>' },
+      { val: "Corpo Estranho",         label: "Corpo Estranho", ico: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' },
+      { val: "Temperatura Inadequada", label: "Temperatura", ico: '<path d="M14 14.76V3.5a2.5 2.5 0 0 0-5 0v11.26a4.5 4.5 0 1 0 5 0z"/>' },
+      { val: "Higiene / Limpeza",      label: "Higiene / Limpeza", ico: '<path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3z"/>' },
+      { val: "Atendimento",            label: "Atendimento", ico: '<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>' },
+      { val: "Falta de Alimento / Item", label: "Falta de Item", ico: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><line x1="8" y1="12" x2="16" y2="12"/>' },
+      { val: "Outro",                  label: "Outro", full: true, ico: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>' }
+    ];
+
+    const ESCALA_NOTAS = {
+      1: { rotulo: "1 · Muito ruim", cls: "nota-1" },
+      2: { rotulo: "2 · Ruim",       cls: "nota-2" },
+      3: { rotulo: "3 · Regular",    cls: "nota-3" },
+      4: { rotulo: "4 · Bom",        cls: "nota-4" },
+      5: { rotulo: "5 · Excelente",  cls: "nota-5" }
+    };
+
+    const STAR_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.3l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.5z"/></svg>';
+    const STORAGE_KEYS = { setor: "gree_refeitorio_setor", turno: "gree_refeitorio_turno" };
     const MAX_FOTOS = 10, MAX_LADO_PX = 1024, QUALIDADE_IMG = 0.65;
 
+    let telaAtual = "inicio";
     const notasSelecionadas = {};
     let fotosComprimidas = [];
     let processandoFotos = false;
+    let enviandoForm = false;
+
+    const norm = s => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+    const usarScrollSuave = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const anunciarStatus = msg => { const el = document.getElementById("srStatus"); if (el) el.textContent = msg; };
 
     function apiConfigurada() {
       return API_URL && API_URL.startsWith("https://script.google.com/");
     }
 
-    async function enviarApi(payload) {
-      if (!apiConfigurada()) {
-        throw new Error("URL da API ainda não configurada. Cole a URL /exec do Apps Script em API_URL.");
+    async function enviarApi(payload, timeoutMs = 30000) {
+      if (!navigator.onLine) {
+        throw new Error("Sem conexão com a internet. Verifique o Wi-Fi/4G e tente novamente — seus dados foram mantidos.");
       }
-      const res = await fetch(API_URL, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify(payload)
-      });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.erro || "Erro ao gravar na planilha.");
-      return json;
+      if (!apiConfigurada()) {
+        throw new Error("URL da API não configurada.");
+      }
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), timeoutMs);
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.erro || "Erro ao gravar na planilha.");
+        return json;
+      } catch (err) {
+        if (err.name === "AbortError") {
+          throw new Error("A conexão demorou muito. Seus dados continuam aqui — toque para tentar novamente.");
+        }
+        throw err;
+      } finally {
+        clearTimeout(timer);
+      }
     }
 
-    function abrirTela(nome) {
+    // ==================== NAVEGAÇÃO & PROTEÇÃO DE RASCUNHO ====================
+    function temRascunho() {
+      if (telaAtual === "avaliacao") {
+        const sug = document.getElementById("avSugestao").value.trim();
+        const temNota = Object.values(notasSelecionadas).some(v => v !== "");
+        return Boolean(sug || temNota);
+      }
+      if (telaAtual === "ocorrencia") {
+        const desc = document.getElementById("ocDescricao").value.trim();
+        return Boolean(desc || fotosComprimidas.length > 0);
+      }
+      return false;
+    }
+
+    function abrirTela(nome, pushHist) {
+      telaAtual = nome;
       document.querySelectorAll(".tela").forEach(el => el.classList.remove("ativa"));
-      const t = document.getElementById("headerTitulo"), s = document.getElementById("headerSubtitulo");
+      const hero = document.getElementById("heroBox");
+      const t = document.getElementById("headerTitulo");
+      const s = document.getElementById("headerSubtitulo");
+
       if (nome === "avaliacao") {
         document.getElementById("telaAvaliacao").classList.add("ativa");
-        t.textContent = "Avaliação do Refeitório";
-        s.textContent = "Toque de 1 a 5 estrelas nos itens que você utilizou.";
+        hero.classList.add("compacto");
+        t.textContent = "Avaliar Refeitório";
+        s.textContent = "Toque de 1 a 5 estrelas nos itens utilizados.";
+        restaurarPerfilLocal();
       } else if (nome === "ocorrencia") {
         document.getElementById("telaOcorrencia").classList.add("ativa");
+        hero.classList.add("compacto");
         t.textContent = "Registrar Ocorrência";
-        s.textContent = "Descreva o ocorrido e anexe fotos para acompanhamento da gestão.";
+        s.textContent = "Descreva o ocorrido e anexe fotos se precisar.";
+        restaurarPerfilLocal();
+        preSelecionarRefeicaoPorHora();
       } else if (nome === "sucesso") {
         document.getElementById("telaSucesso").classList.add("ativa");
+        hero.classList.add("compacto");
         t.textContent = "Registro Concluído";
-        s.textContent = "Obrigado por ajudar a manter a qualidade do refeitório.";
+        s.textContent = "Obrigado por ajudar a melhorar o refeitório.";
       } else {
         document.getElementById("telaInicio").classList.add("ativa");
+        hero.classList.remove("compacto");
         t.textContent = "Avaliação & Ocorrências";
         s.textContent = "Escolha uma opção abaixo.";
       }
-      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (pushHist) {
+        try { history.pushState({ tela: nome }, "", "#" + nome); } catch (_) {}
+      }
+      window.scrollTo({ top: 0, behavior: usarScrollSuave() ? "smooth" : "auto" });
+      setTimeout(() => t.focus({ preventScroll: true }), 80);
     }
 
-    function voltarInicio(origem) {
-      if (origem === "ocorrencia") {
-        const desc = document.getElementById("ocDescricao").value.trim();
-        if ((desc || fotosComprimidas.length > 0) && !confirm("Descartar o rascunho desta ocorrência?")) return;
+    function solicitarVoltarInicio() {
+      if (telaAtual === "inicio") return;
+      if (temRascunho()) {
+        const dlg = document.getElementById("modalDescartar");
+        if (dlg && typeof dlg.showModal === "function") dlg.showModal();
+        else abrirTela("inicio", false);
+        return;
       }
-      abrirTela("inicio");
+      abrirTela("inicio", false);
+    }
+    function fecharModalDescartar() { document.getElementById("modalDescartar").close(); }
+    function confirmarDescarte() {
+      document.getElementById("modalDescartar").close();
+      if (telaAtual === "avaliacao") {
+        document.getElementById("formAvaliacao").reset();
+        ITENS_AVALIACAO.forEach(i => definirNota(i.key, ""));
+      } else if (telaAtual === "ocorrencia") {
+        document.getElementById("formOcorrencia").reset();
+        fotosComprimidas = [];
+        renderizarPreviews();
+      }
+      abrirTela("inicio", false);
+    }
+
+    window.addEventListener("popstate", () => {
+      if (telaAtual !== "inicio" && telaAtual !== "sucesso") {
+        if (temRascunho()) {
+          try { history.pushState({ tela: telaAtual }, "", "#" + telaAtual); } catch (_) {}
+          document.getElementById("modalDescartar").showModal();
+        } else {
+          abrirTela("inicio", false);
+        }
+      }
+    });
+
+    // ==================== SETORES INTELIGENTES + LOCALSTORAGE ====================
+    function renderizarChipsSetor(inputId) {
+      const box = document.getElementById("chips-" + inputId);
+      const customNote = document.getElementById("custom-" + inputId);
+      const inp = document.getElementById(inputId);
+      if (!box || !inp) return;
+
+      const val = inp.value.trim();
+      const q = norm(val);
+      const matches = q ? SETORES_GREE.filter(s => norm(s).includes(q)) : SETORES_GREE;
+      const exato = SETORES_GREE.some(s => norm(s) === q);
+
+      box.innerHTML = matches.map(s =>
+        `<button type="button" class="setor-chip ${norm(s) === q ? 'ativo' : ''}" onclick="selecionarSetor('${inputId}', '${s.replace(/'/g, "\\'")}')">${s}</button>`
+      ).join("");
+
+      if (val && !exato) {
+        customNote.textContent = `✓ Setor informado: ${val}`;
+        customNote.hidden = false;
+      } else {
+        customNote.hidden = true;
+      }
+    }
+
+    function aoDigitarSetor(inputId) {
+      renderizarChipsSetor(inputId);
+      limparErroCampo(inputId);
+    }
+
+    function selecionarSetor(inputId, setor) {
+      const inp = document.getElementById(inputId);
+      inp.value = setor;
+      renderizarChipsSetor(inputId);
+      limparErroCampo(inputId);
+      navigator.vibrate?.(8);
+    }
+
+    function salvarPerfilLocal(setor, turno) {
+      try {
+        if (setor) localStorage.setItem(STORAGE_KEYS.setor, setor.trim());
+        if (turno) localStorage.setItem(STORAGE_KEYS.turno, turno);
+      } catch (_) {}
+    }
+
+    function restaurarPerfilLocal() {
+      let setor = "", turno = "";
+      try {
+        setor = localStorage.getItem(STORAGE_KEYS.setor) || "";
+        turno = localStorage.getItem(STORAGE_KEYS.turno) || "";
+      } catch (_) {}
+
+      ["avSetor", "ocSetor"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          if (setor && !el.value) el.value = setor;
+          renderizarChipsSetor(id);
+        }
+      });
+      ["avTurno", "ocTurno"].forEach(name => {
+        if (!turno) return;
+        const already = document.querySelector(`input[name="${name}"]:checked`);
+        if (already) return;
+        const radio = document.querySelector(`input[name="${name}"][value="${turno}"]`);
+        if (radio) radio.checked = true;
+      });
+      const show = Boolean(setor || turno);
+      document.querySelectorAll(".memoria-banner").forEach(b => { b.hidden = !show; });
+    }
+
+    function limparPerfilLocal() {
+      try {
+        localStorage.removeItem(STORAGE_KEYS.setor);
+        localStorage.removeItem(STORAGE_KEYS.turno);
+      } catch (_) {}
+      ["avSetor", "ocSetor"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) { el.value = ""; renderizarChipsSetor(id); }
+      });
+      document.querySelectorAll('input[name="avTurno"], input[name="ocTurno"]').forEach(r => { r.checked = false; });
+      document.querySelectorAll(".memoria-banner").forEach(b => { b.hidden = true; });
+      anunciarStatus("Setor e turno salvos foram limpos.");
+    }
+
+    function preSelecionarRefeicaoPorHora() {
+      const h = new Date().getHours();
+      let ref = "Almoço";
+      if (h >= 4 && h < 10) ref = "Desjejum";
+      else if (h >= 10 && h < 14) ref = "Almoço";
+      else if (h >= 14 && h < 17) ref = "Lanche";
+      else ref = "Jantar";
+      const r = document.querySelector(`input[name="ocRefeicao"][value="${ref}"]`);
+      if (r) r.checked = true;
+    }
+
+    // ==================== MONTAR CATEGORIAS & ESTRELAS ====================
+    function montarCategorias() {
+      const grid = document.getElementById("catGrid");
+      grid.innerHTML = CATEGORIAS_OCOR.map(c => `
+        <label class="chip-label cat-label ${c.full ? 'full' : ''}">
+          <input type="radio" name="ocCategoria" value="${c.val}" onchange="limparErroCampo('ocCategoria')">
+          <span class="cat-pill">
+            <svg class="cat-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c.ico}</svg>
+            <span>${c.label}</span>
+          </span>
+        </label>
+      `).join("");
     }
 
     function montarEstrelas() {
@@ -839,37 +1262,61 @@
         notasSelecionadas[item.key] = "";
         const div = document.createElement("div");
         div.className = "rating-card";
+        div.id = "rcard-" + item.key;
         div.innerHTML = `
           <div class="rating-header">
             <span class="rating-title">${item.titulo}</span>
-            <span class="rating-badge" id="badge-${item.key}">Não avaliado</span>
+            <span class="rating-meta">
+              <button type="button" class="btn-limpar-nota" id="clr-${item.key}" hidden onclick="definirNota('${item.key}', '')">Limpar</button>
+              <span class="rating-badge" id="badge-${item.key}">Não avaliado</span>
+            </span>
           </div>
-          <div class="stars-row">
-            <div class="stars">${[1,2,3,4,5].map(n => `<button type="button" class="star-btn" data-key="${item.key}" data-val="${n}" aria-label="${n} estrela(s)" onclick="definirNota('${item.key}', ${n})">★</button>`).join("")}</div>
-            <button type="button" class="btn-limpar-nota" onclick="definirNota('${item.key}', '')">Limpar</button>
+          <div class="stars" role="group" aria-label="${item.titulo}">
+            ${[1, 2, 3, 4, 5].map(n => `
+              <button type="button" class="star-btn" data-key="${item.key}" data-val="${n}" aria-label="${item.titulo}: ${n} estrela${n > 1 ? 's' : ''}" onclick="clicarEstrela('${item.key}', ${n})">
+                ${STAR_SVG}
+                <span class="star-num">${n}</span>
+              </button>`).join("")}
           </div>`;
         container.appendChild(div);
       });
       atualizarProgressoNotas();
     }
 
+    function clicarEstrela(key, n) {
+      const atual = Number(notasSelecionadas[key] || 0);
+      definirNota(key, atual === n ? "" : n); // tocar de novo limpa a nota
+      navigator.vibrate?.(10);
+    }
+
     function definirNota(key, valor) {
       notasSelecionadas[key] = valor;
+      const card = document.getElementById("rcard-" + key);
+      if (valor) card.setAttribute("data-nota", String(valor));
+      else card.removeAttribute("data-nota");
+
       document.querySelectorAll(`.star-btn[data-key="${key}"]`).forEach(btn => {
         btn.classList.toggle("preenchida", Boolean(valor) && Number(btn.dataset.val) <= Number(valor));
       });
       const b = document.getElementById("badge-" + key);
-      b.textContent = valor ? ROTULOS_NOTA[valor] : "Não avaliado";
-      b.classList.toggle("ativo", Boolean(valor));
+      b.className = "rating-badge" + (valor ? " " + ESCALA_NOTAS[valor].cls : "");
+      b.textContent = valor ? ESCALA_NOTAS[valor].rotulo : "Não avaliado";
+
+      const clr = document.getElementById("clr-" + key);
+      if (clr) clr.hidden = !valor;
+
       atualizarProgressoNotas();
+      if (valor) limparErroCampo("avNotas");
+      const temBaixa = Object.values(notasSelecionadas).some(v => v !== "" && Number(v) <= 2);
+      document.getElementById("dicaNotaBaixa").hidden = !temBaixa;
     }
 
     function atualizarProgressoNotas() {
-      const preenchidas = Object.values(notasSelecionadas).filter(v => v !== "").length;
-      const el = document.getElementById("progressoNotas");
-      if (el) el.textContent = `${preenchidas} de ${ITENS_AVALIACAO.length}`;
+      const n = Object.values(notasSelecionadas).filter(v => v !== "").length;
+      document.getElementById("progressoNotas").textContent = `${n} de ${ITENS_AVALIACAO.length}`;
     }
 
+    // ==================== FOTOS (COMPRESSÃO SILENCIOSA) ====================
     document.getElementById("inputCamera").addEventListener("change", e => { processarArquivos(e.target.files); e.target.value = ""; });
     document.getElementById("inputGaleria").addEventListener("change", e => { processarArquivos(e.target.files); e.target.value = ""; });
 
@@ -878,17 +1325,18 @@
       if (!files.length) return;
       document.getElementById("erroOcor").style.display = "none";
       const espaco = MAX_FOTOS - fotosComprimidas.length;
-      if (espaco <= 0) return mostrarErro("erroOcor", `Limite de ${MAX_FOTOS} fotos atingido.`);
+      if (espaco <= 0) return mostrarErroGlobal("erroOcor", `Limite de ${MAX_FOTOS} fotos atingido.`);
 
       processandoFotos = true;
-      document.getElementById("infoCompressao").textContent = "Carregando foto(s)...";
+      document.getElementById("infoFotos").textContent = "Carregando foto(s)...";
       for (const file of files.slice(0, espaco)) {
         if (!file.type.startsWith("image/")) continue;
         try { fotosComprimidas.push(await comprimirImagem(file)); }
-        catch { mostrarErro("erroOcor", "Não foi possível processar uma das fotos."); }
+        catch { mostrarErroGlobal("erroOcor", "Não foi possível carregar uma das fotos."); }
       }
       processandoFotos = false;
       renderizarPreviews();
+      anunciarStatus(`${fotosComprimidas.length} foto(s) anexada(s).`);
     }
 
     function comprimirImagem(file) {
@@ -913,7 +1361,7 @@
             let dataUrl = canvas.toDataURL(mimeType, QUALIDADE_IMG);
             if (!dataUrl.startsWith("data:image/webp")) { mimeType = "image/jpeg"; dataUrl = canvas.toDataURL(mimeType, QUALIDADE_IMG); }
             const base64 = dataUrl.split(",")[1];
-            resolve({ base64, mimeType, dataUrl, kbFinal: Math.max(1, Math.round(base64.length * 0.75 / 1024)), kbOriginal: Math.max(1, Math.round(file.size / 1024)) });
+            resolve({ base64, mimeType, dataUrl });
           };
           img.src = reader.result;
         };
@@ -922,91 +1370,237 @@
     }
 
     function renderizarPreviews() {
-      document.getElementById("previewFotos").innerHTML = fotosComprimidas.map((f, i) => `
+      document.getElementById("contadorFotos").textContent = `${fotosComprimidas.length} / ${MAX_FOTOS}`;
+      document.getElementById("infoFotos").textContent = fotosComprimidas.length
+        ? `${fotosComprimidas.length} foto(s) anexada(s)`
+        : "";
+
+      const grid = document.getElementById("previewFotos");
+      if (!fotosComprimidas.length) {
+        grid.innerHTML = "";
+        return;
+      }
+      const addTile = fotosComprimidas.length < MAX_FOTOS
+        ? `<label class="foto-add-tile" aria-label="Adicionar mais fotos"><span style="font-size:24px;line-height:1;">+</span><span>Foto</span><input type="file" accept="image/*" multiple style="display:none" onchange="processarArquivos(this.files);this.value='';"></label>`
+        : "";
+      grid.innerHTML = fotosComprimidas.map((f, i) => `
         <div class="foto-item">
-          <img src="${f.dataUrl}" alt="Foto ${i + 1}">
-          <button type="button" class="btn-remover-foto" onclick="removerFoto(${i})">×</button>
-        </div>`).join("");
-      const info = document.getElementById("infoCompressao");
-      if (!fotosComprimidas.length) { info.textContent = ""; return; }
-      info.textContent = `${fotosComprimidas.length} foto(s) anexada(s)`;
+          <img src="${f.dataUrl}" alt="Foto ${i + 1}" onclick="abrirZoomFoto(${i})">
+          <span class="foto-idx">#${i + 1}</span>
+          <button type="button" class="btn-remover-foto" aria-label="Remover foto ${i + 1}" onclick="removerFoto(${i})">×</button>
+        </div>`).join("") + addTile;
     }
+
+    function abrirZoomFoto(i) {
+      const f = fotosComprimidas[i];
+      if (!f) return;
+      document.getElementById("modalFotoImg").src = f.dataUrl;
+      document.getElementById("modalFoto").showModal();
+    }
+
     function removerFoto(i) { fotosComprimidas.splice(i, 1); renderizarPreviews(); }
 
+    // ==================== VALIDAÇÃO INLINE ====================
+    function setErroCampo(id, msg) {
+      const wrap = document.getElementById("wrap-" + id);
+      const err = document.getElementById("err-" + id);
+      if (wrap) wrap.classList.add("invalido");
+      if (err) { err.textContent = msg; err.hidden = false; }
+      const ctrl = document.getElementById(id);
+      if (ctrl && (ctrl.tagName === "INPUT" || ctrl.tagName === "TEXTAREA")) ctrl.setAttribute("aria-invalid", "true");
+    }
+
+    function limparErroCampo(id) {
+      const wrap = document.getElementById("wrap-" + id);
+      const err = document.getElementById("err-" + id);
+      if (wrap) wrap.classList.remove("invalido");
+      if (err) { err.textContent = ""; err.hidden = true; }
+      const ctrl = document.getElementById(id);
+      if (ctrl) ctrl.removeAttribute("aria-invalid");
+    }
+
+    function focarPrimeiroErro(id) {
+      const target = document.getElementById("wrap-" + id) || document.getElementById(id);
+      if (!target) return;
+      target.scrollIntoView({ behavior: usarScrollSuave() ? "smooth" : "auto", block: "center" });
+      const ctrl = document.getElementById(id);
+      if (ctrl && typeof ctrl.focus === "function") setTimeout(() => ctrl.focus({ preventScroll: true }), 200);
+    }
+
+    function mostrarErroGlobal(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = "block";
+      el.scrollIntoView({ behavior: usarScrollSuave() ? "smooth" : "auto", block: "center" });
+    }
+
+    // ==================== SUBMIT AVALIAÇÃO ====================
     document.getElementById("formAvaliacao").addEventListener("submit", async e => {
       e.preventDefault();
+      if (enviandoForm) return;
       document.getElementById("erroAval").style.display = "none";
+
       const setor = document.getElementById("avSetor").value.trim();
       const turnoEl = document.querySelector('input[name="avTurno"]:checked');
-      if (!setor) return mostrarErro("erroAval", "Informe o seu Setor.");
-      if (!turnoEl) return mostrarErro("erroAval", "Selecione o seu Turno.");
-      if (!Object.values(notasSelecionadas).some(v => v !== "")) return mostrarErro("erroAval", "Avalie pelo menos um item de 1 a 5 estrelas.");
+      const temNota = Object.values(notasSelecionadas).some(v => v !== "");
 
+      const erros = [];
+      if (!setor) { setErroCampo("avSetor", "Informe ou escolha o seu Setor."); erros.push("avSetor"); }
+      if (!turnoEl) { setErroCampo("avTurno", "Selecione o seu Turno."); erros.push("avTurno"); }
+      if (!temNota) { setErroCampo("avNotas", "Avalie pelo menos um item com 1 a 5 estrelas."); erros.push("avNotas"); }
+      if (erros.length) { focarPrimeiroErro(erros[0]); return; }
+
+      salvarPerfilLocal(setor, turnoEl.value);
+      enviandoForm = true;
+      const form = e.currentTarget;
       const btn = document.getElementById("btnEnviarAval");
-      btn.disabled = true; btn.textContent = "Enviando...";
+      form.setAttribute("aria-busy", "true");
+      btn.disabled = true;
+      btn.innerHTML = '<span class="spinner" aria-hidden="true"></span><span>Enviando...</span>';
+
       try {
-        const res = await enviarApi({ action: "avaliacao", setor, turno: turnoEl.value, ...notasSelecionadas, sugestao: document.getElementById("avSugestao").value.trim() });
-        document.getElementById("formAvaliacao").reset();
+        await enviarApi({
+          action: "avaliacao",
+          setor,
+          turno: turnoEl.value,
+          ...notasSelecionadas,
+          sugestao: document.getElementById("avSugestao").value.trim()
+        }, 25000);
+        form.reset();
         ITENS_AVALIACAO.forEach(i => definirNota(i.key, ""));
+        restaurarPerfilLocal();
         mostrarSucesso("Avaliação registrada!", "Obrigado por contribuir para a melhoria da alimentação na Gree.", "");
       } catch (err) {
-        mostrarErro("erroAval", err.message || "Falha ao enviar. Verifique sua conexão.");
-      } finally { btn.disabled = false; btn.textContent = "Enviar Avaliação"; }
+        mostrarErroGlobal("erroAval", err.message || "Falha ao enviar. Tente novamente.");
+      } finally {
+        enviandoForm = false;
+        form.removeAttribute("aria-busy");
+        btn.disabled = false;
+        btn.textContent = "Enviar Avaliação";
+      }
     });
 
+    // ==================== SUBMIT OCORRÊNCIA ====================
     document.getElementById("formOcorrencia").addEventListener("submit", async e => {
       e.preventDefault();
+      if (enviandoForm) return;
       document.getElementById("erroOcor").style.display = "none";
       const statusEl = document.getElementById("statusOcor");
       statusEl.style.display = "none";
-      if (processandoFotos) return mostrarErro("erroOcor", "Aguarde as fotos terminarem de carregar.");
+
+      if (processandoFotos) {
+        return mostrarErroGlobal("erroOcor", "Aguarde as fotos terminarem de carregar.");
+      }
 
       const setor = document.getElementById("ocSetor").value.trim();
       const turnoEl = document.querySelector('input[name="ocTurno"]:checked');
-      const categoria = document.getElementById("ocCategoria").value;
+      const refeicaoEl = document.querySelector('input[name="ocRefeicao"]:checked');
+      const catEl = document.querySelector('input[name="ocCategoria"]:checked');
       const descricao = document.getElementById("ocDescricao").value.trim();
-      if (!setor) return mostrarErro("erroOcor", "Informe o seu Setor.");
-      if (!turnoEl) return mostrarErro("erroOcor", "Selecione o seu Turno.");
-      if (!categoria) return mostrarErro("erroOcor", "Selecione a categoria.");
-      if (!descricao) return mostrarErro("erroOcor", "Descreva o que aconteceu.");
 
+      const erros = [];
+      if (!setor) { setErroCampo("ocSetor", "Informe ou escolha o seu Setor."); erros.push("ocSetor"); }
+      if (!turnoEl) { setErroCampo("ocTurno", "Selecione o seu Turno."); erros.push("ocTurno"); }
+      if (!catEl) { setErroCampo("ocCategoria", "Selecione a categoria."); erros.push("ocCategoria"); }
+      if (descricao.length < 5) { setErroCampo("ocDescricao", "Descreva brevemente o que aconteceu."); erros.push("ocDescricao"); }
+      if (erros.length) { focarPrimeiroErro(erros[0]); return; }
+
+      salvarPerfilLocal(setor, turnoEl.value);
+      enviandoForm = true;
+      const form = e.currentTarget;
       const btn = document.getElementById("btnEnviarOcor");
-      btn.disabled = true; btn.textContent = fotosComprimidas.length ? "Enviando ocorrência e fotos..." : "Registrando...";
+      form.setAttribute("aria-busy", "true");
+      btn.disabled = true;
+      btn.innerHTML = `<span class="spinner" aria-hidden="true"></span><span>${fotosComprimidas.length ? "Enviando ocorrência e fotos..." : "Registrando..."}</span>`;
       if (fotosComprimidas.length) {
         statusEl.textContent = `Enviando ${fotosComprimidas.length} foto(s)... Não feche esta tela.`;
         statusEl.style.display = "block";
       }
+
       try {
         const res = await enviarApi({
-          action: "ocorrencia", setor, turno: turnoEl.value,
-          refeicao: document.getElementById("ocRefeicao").value, categoria,
+          action: "ocorrencia",
+          setor,
+          turno: turnoEl.value,
+          refeicao: refeicaoEl ? refeicaoEl.value : "Almoço",
+          categoria: catEl.value,
           gravidade: "A classificar",
-          descricao, fotos: fotosComprimidas.map(f => ({ base64: f.base64, mimeType: f.mimeType }))
-        });
-        document.getElementById("formOcorrencia").reset();
-        fotosComprimidas = []; renderizarPreviews();
-        mostrarSucesso("Ocorrência registrada!", res.qtdFotos ? `Salva com ${res.qtdFotos} foto(s).` : "Registrada para análise.", res.protocolo || "");
+          descricao,
+          fotos: fotosComprimidas.map(f => ({ base64: f.base64, mimeType: f.mimeType }))
+        }, fotosComprimidas.length ? 45000 : 25000);
+
+        form.reset();
+        fotosComprimidas = [];
+        renderizarPreviews();
+        restaurarPerfilLocal();
+        mostrarSucesso(
+          "Ocorrência registrada!",
+          res.qtdFotos ? `Salva com ${res.qtdFotos} foto(s).` : "Registrada para análise da gestão.",
+          res.protocolo || ""
+        );
       } catch (err) {
-        mostrarErro("erroOcor", err.message || "Falha ao registrar ocorrência.");
-      } finally { statusEl.style.display = "none"; btn.disabled = false; btn.textContent = "Registrar Ocorrência"; }
+        mostrarErroGlobal("erroOcor", err.message || "Falha ao registrar ocorrência.");
+      } finally {
+        enviandoForm = false;
+        form.removeAttribute("aria-busy");
+        statusEl.style.display = "none";
+        btn.disabled = false;
+        btn.textContent = "Registrar Ocorrência";
+      }
     });
 
+    // ==================== SUCESSO & COPIAR PROTOCOLO ====================
     function mostrarSucesso(titulo, msg, protocolo) {
       document.getElementById("sucessoTitulo").textContent = titulo;
       document.getElementById("sucessoMsg").textContent = msg;
       const wrap = document.getElementById("sucessoProtocoloWrap");
-      if (protocolo) { document.getElementById("sucessoProtocolo").textContent = protocolo; wrap.style.display = "block"; }
-      else { wrap.style.display = "none"; }
-      abrirTela("sucesso");
+      if (protocolo) {
+        document.getElementById("sucessoProtocolo").textContent = protocolo;
+        const btn = document.getElementById("btnCopiarProtocolo");
+        btn.classList.remove("copiado");
+        btn.textContent = "Copiar";
+        wrap.hidden = false;
+      } else {
+        wrap.hidden = true;
+      }
+      abrirTela("sucesso", false);
     }
 
-    function mostrarErro(id, msg) {
-      const el = document.getElementById(id);
-      el.textContent = msg; el.style.display = "block";
-      el.scrollIntoView({ behavior: "smooth", block: "center" });
+    async function copiarProtocolo() {
+      const codigo = document.getElementById("sucessoProtocolo").textContent.trim();
+      if (!codigo) return;
+      let ok = false;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(codigo);
+          ok = true;
+        }
+      } catch (_) {}
+      if (!ok) {
+        const ta = document.createElement("textarea");
+        ta.value = codigo;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;opacity:0;";
+        document.body.appendChild(ta);
+        ta.select();
+        ok = document.execCommand("copy");
+        ta.remove();
+      }
+      if (ok) {
+        navigator.vibrate?.(15);
+        const btn = document.getElementById("btnCopiarProtocolo");
+        btn.classList.add("copiado");
+        btn.textContent = "✓ Copiado!";
+        anunciarStatus(`Protocolo ${codigo} copiado.`);
+        clearTimeout(btn._t);
+        btn._t = setTimeout(() => { btn.classList.remove("copiado"); btn.textContent = "Copiar"; }, 2600);
+      }
     }
 
+    // Init
+    montarCategorias();
     montarEstrelas();
+    restaurarPerfilLocal();
   </script>
 </body>
 </html>
