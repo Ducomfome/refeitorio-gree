@@ -720,14 +720,6 @@
             </select>
           </div>
           <div class="campo">
-            <span class="label">Gravidade <span class="req">*</span></span>
-            <div class="chips cols-3" role="radiogroup">
-              <label class="chip-label" data-grav="Baixa"><input type="radio" name="ocGravidade" value="Baixa"><span class="chip-pill">Baixa</span></label>
-              <label class="chip-label" data-grav="Média"><input type="radio" name="ocGravidade" value="Média" checked><span class="chip-pill">Média</span></label>
-              <label class="chip-label" data-grav="Alta"><input type="radio" name="ocGravidade" value="Alta"><span class="chip-pill">Alta</span></label>
-            </div>
-          </div>
-          <div class="campo">
             <label class="label" for="ocDescricao">O que aconteceu? <span class="req">*</span></label>
             <textarea id="ocDescricao" placeholder="Descreva com detalhes (alimento, horário aproximado, bancada/linha)..." required></textarea>
           </div>
@@ -993,7 +985,7 @@
         const res = await enviarApi({
           action: "ocorrencia", setor, turno: turnoEl.value,
           refeicao: document.getElementById("ocRefeicao").value, categoria,
-          gravidade: (document.querySelector('input[name="ocGravidade"]:checked') || {}).value || "Média",
+          gravidade: "A classificar",
           descricao, fotos: fotosComprimidas.map(f => ({ base64: f.base64, mimeType: f.mimeType }))
         });
         document.getElementById("formOcorrencia").reset();
