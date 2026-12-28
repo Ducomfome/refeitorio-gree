@@ -728,7 +728,6 @@
         <div class="card">
           <div class="campo">
             <span class="label">Fotos da Ocorrência (opcional)</span>
-            <p class="hint">Compressão automática em WebP/JPEG para envio rápido e economia de memória.</p>
             <div class="upload-box">
               <div style="font-size:13.5px; color:var(--muted);">Adicione até 10 fotos por ocorrência.</div>
               <div class="upload-actions">
@@ -882,7 +881,7 @@
       if (espaco <= 0) return mostrarErro("erroOcor", `Limite de ${MAX_FOTOS} fotos atingido.`);
 
       processandoFotos = true;
-      document.getElementById("infoCompressao").textContent = "Comprimindo imagem(ns)...";
+      document.getElementById("infoCompressao").textContent = "Carregando foto(s)...";
       for (const file of files.slice(0, espaco)) {
         if (!file.type.startsWith("image/")) continue;
         try { fotosComprimidas.push(await comprimirImagem(file)); }
@@ -927,14 +926,10 @@
         <div class="foto-item">
           <img src="${f.dataUrl}" alt="Foto ${i + 1}">
           <button type="button" class="btn-remover-foto" onclick="removerFoto(${i})">×</button>
-          <div class="foto-size">${f.kbFinal} KB</div>
         </div>`).join("");
       const info = document.getElementById("infoCompressao");
       if (!fotosComprimidas.length) { info.textContent = ""; return; }
-      const orig = fotosComprimidas.reduce((s, f) => s + f.kbOriginal, 0);
-      const fim = fotosComprimidas.reduce((s, f) => s + f.kbFinal, 0);
-      const econ = orig > fim ? Math.round((1 - fim / orig) * 100) : 0;
-      info.textContent = `${fotosComprimidas.length} foto(s) · ${fim} KB total (economia de ${econ}%)`;
+      info.textContent = `${fotosComprimidas.length} foto(s) anexada(s)`;
     }
     function removerFoto(i) { fotosComprimidas.splice(i, 1); renderizarPreviews(); }
 
@@ -964,7 +959,7 @@
       document.getElementById("erroOcor").style.display = "none";
       const statusEl = document.getElementById("statusOcor");
       statusEl.style.display = "none";
-      if (processandoFotos) return mostrarErro("erroOcor", "Aguarde a compressão das fotos terminar.");
+      if (processandoFotos) return mostrarErro("erroOcor", "Aguarde as fotos terminarem de carregar.");
 
       const setor = document.getElementById("ocSetor").value.trim();
       const turnoEl = document.querySelector('input[name="ocTurno"]:checked');
@@ -978,7 +973,7 @@
       const btn = document.getElementById("btnEnviarOcor");
       btn.disabled = true; btn.textContent = fotosComprimidas.length ? "Enviando ocorrência e fotos..." : "Registrando...";
       if (fotosComprimidas.length) {
-        statusEl.textContent = `Enviando ${fotosComprimidas.length} foto(s) comprimida(s). Não feche esta tela.`;
+        statusEl.textContent = `Enviando ${fotosComprimidas.length} foto(s)... Não feche esta tela.`;
         statusEl.style.display = "block";
       }
       try {
