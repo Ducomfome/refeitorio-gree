@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Alimentação Gree</title>
+  <style>
+    :root { --primary:#00529b; --primary-soft:#e6f0fa; --bg:#f1f5f9; --card:#fff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --green:#15803d; --green-soft:#dcfce7; --amber:#b45309; --amber-soft:#fef3c7; --red:#b91c1c; --red-soft:#fee2e2; --radius:12px; }
+    * { box-sizing:border-box; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+    body { margin:0; background:var(--bg); color:var(--text); font-size:14px; line-height:1.45; }
+    .topbar { background:linear-gradient(135deg,var(--primary),#0284c7); color:#fff; padding:16px 22px; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; }
+    .topbar h1 { margin:0; font-size:18px; }
+    .topbar small { display:block; font-size:12px; opacity:.9; }
+    .btn { border:none; border-radius:9px; padding:9px 14px; font-size:13px; font-weight:650; cursor:pointer; min-height:36px; }
+    .btn-light { background:rgba(255,255,255,.2); color:#fff; }
+    .btn-primary { background:var(--primary); color:#fff; }
+    .wrap { max-width:1280px; margin:0 auto; padding:16px 18px 36px; }
+    .tabs { display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; }
+    .tab-btn { padding:10px 18px; border:1.5px solid var(--border); background:#fff; color:var(--muted); border-radius:10px; font-size:14px; font-weight:650; cursor:pointer; }
+    .tab-btn.ativa { background:var(--primary); border-color:var(--primary); color:#fff; }
+    .filters { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:14px; display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:16px; }
+    .filter-group label { display:block; font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:.04em; color:var(--muted); margin-bottom:4px; }
+    .filter-group select { width:100%; padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13.5px; background:#fff; }
+    .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-bottom:16px; }
+    .kpi { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; }
+    .kpi-label { font-size:12px; font-weight:650; color:var(--muted); margin-bottom:6px; }
+    .kpi-value { font-size:26px; font-weight:800; line-height:1.1; }
+    .kpi-sub { font-size:12px; color:var(--muted); margin-top:6px; }
+    .grid-2 { display:grid; grid-template-columns:1fr; gap:14px; margin-bottom:16px; }
+    @media (min-width:900px) { .grid-2 { grid-template-columns:1.15fr .85fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:var(--radius); padding:16px; margin-bottom:14px; }
+    .card h2 { margin:0 0 12px; font-size:15px; display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; }
+    .bar-row { display:grid; grid-template-columns:120px 1fr 78px; align-items:center; gap:10px; margin-bottom:10px; }
+    .dist-row { display:grid; grid-template-columns:60px 1fr 48px; align-items:center; gap:8px; margin-bottom:8px; }
+    .bar-track { height:14px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+    .bar-fill { height:100%; border-radius:999px; }
+    .bar-score { text-align:right; font-weight:700; font-size:13px; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; font-size:13px; }
+    th, td { padding:9px 10px; border-bottom:1px solid var(--border); text-align:left; }
+    th { background:#f8fafc; font-size:11.5px; text-transform:uppercase; color:var(--muted); }
+    .comentario-item { padding:12px; border:1px solid var(--border); border-radius:10px; margin-bottom:10px; background:#f8fafc; }
+    .comentario-meta { font-size:12px; color:var(--muted); margin-bottom:4px; display:flex; flex-wrap:wrap; gap:8px; }
+    .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:11.5px; font-weight:700; }
+    .badge-aberta,.badge-alta { background:var(--red-soft); color:var(--red); }
+    .badge-andamento,.badge-media { background:var(--amber-soft); color:var(--amber); }
+    .badge-resolvida,.badge-baixa { background:var(--green-soft); color:var(--green); }
+    .badge-origem { background:var(--primary-soft); color:var(--primary); }
+    .ocor-card { border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:12px; background:#fff; }
+    .ocor-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px; }
+    .ocor-proto { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700; }
+    .ocor-meta { font-size:12.5px; color:var(--muted); margin-bottom:8px; }
+    .ocor-desc { margin:0 0 10px; white-space:pre-wrap; }
+    .fotos-links { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:10px; }
+    .foto-link { display:inline-flex; align-items:center; gap:6px; padding:6px 11px; border-radius:8px; background:var(--primary-soft); color:var(--primary); text-decoration:none; font-size:12.5px; font-weight:650; }
+    .ocor-ctrl { display:grid; grid-template-columns:160px 1fr auto; gap:8px; padding-top:10px; border-top:1px dashed var(--border); }
+    @media (max-width:700px) { .ocor-ctrl { grid-template-columns:1fr; } }
+    .ocor-ctrl select, .ocor-ctrl input { padding:8px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px; }
+    .estado { text-align:center; padding:40px 20px; color:var(--muted); background:var(--card); border:1px solid var(--border); border-radius:var(--radius); }
+    .toast { position:fixed; bottom:20px; right:20px; background:#0f172a; color:#fff; padding:12px 16px; border-radius:10px; font-size:13.5px; font-weight:600; display:none; z-index:999; }
+    .secao { display:none; }
+    .secao.ativa { display:block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Dashboard — Alimentação Gree</h1>
+      <small id="statusAtualizacao">Carregando dados...</small>
+    </div>
+    <button type="button" class="btn btn-light" onclick="carregarDados()">↻ Atualizar</button>
+  </header>
+
+  <main class="wrap">
+    <div id="loadingBox" class="estado"><strong>Carregando informações da planilha...</strong></div>
+    <div id="erroBox" class="estado" style="display:none; color:var(--red);"></div>
+
+    <div id="conteudo" style="display:none;">
+      <div class="tabs">
+        <button type="button" class="tab-btn ativa" id="tabAval" onclick="trocarAba('avaliacoes')">⭐ Avaliações</button>
+        <button type="button" class="tab-btn" id="tabOcor" onclick="trocarAba('ocorrencias')">⚠️ Ocorrências</button>
+      </div>
+
+      <section class="filters">
+        <div class="filter-group"><label for="fAno">Ano</label><select id="fAno" onchange="aplicarFiltros()"><option value="TODOS">Todos os anos</option></select></div>
+        <div class="filter-group"><label for="fMes">Mês</label><select id="fMes" onchange="aplicarFiltros()">
+          <option value="TODOS">Todos os meses</option><option value="1">Janeiro</option><option value="2">Fevereiro</option><option value="3">Março</option>
+          <option value="4">Abril</option><option value="5">Maio</option><option value="6">Junho</option><option value="7">Julho</option>
+          <option value="8">Agosto</option><option value="9">Setembro</option><option value="10">Outubro</option><option value="11">Novembro</option><option value="12">Dezembro</option>
+        </select></div>
+        <div class="filter-group"><label for="fSetor">Setor</label><select id="fSetor" onchange="aplicarFiltros()"><option value="TODOS">Todos os setores</option></select></div>
+        <div class="filter-group"><label for="fTurno">Turno</label><select id="fTurno" onchange="aplicarFiltros()"><option value="TODOS">Todos os turnos</option></select></div>
+        <div class="filter-group" id="grupoOrigem"><label for="fOrigem">Fonte</label><select id="fOrigem" onchange="aplicarFiltros()">
+          <option value="TODOS">Consolidado (Todos)</option><option value="estrelas">Somente Estrelas (Novo)</option><option value="legado">Somente Histórico (Antigo)</option>
+        </select></div>
+        <div class="filter-group" id="grupoStatus" style="display:none;"><label for="fStatus">Status</label><select id="fStatus" onchange="aplicarFiltros()">
+          <option value="TODOS">Todos os status</option><option value="Aberta">Aberta</option><option value="Em andamento">Em andamento</option><option value="Resolvida">Resolvida</option>
+        </select></div>
+      </section>
+
+      <section class="kpis">
+        <div class="kpi"><div class="kpi-label">Média Geral (1–5 ★)</div><div class="kpi-value" id="kpiMedia">—</div><div class="kpi-sub" id="kpiMediaSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Total de Avaliações</div><div class="kpi-value" id="kpiTotalAval">0</div><div class="kpi-sub" id="kpiTotalAvalSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Ocorrências no Filtro</div><div class="kpi-value" id="kpiTotalOcor">0</div><div class="kpi-sub" id="kpiFotosSub"></div></div>
+        <div class="kpi"><div class="kpi-label">Ocorrências em Aberto</div><div class="kpi-value" id="kpiAbertas" style="color:var(--red);">0</div><div class="kpi-sub" id="kpiResolvidasSub"></div></div>
+      </section>
+
+      <section id="secaoAvaliacoes" class="secao ativa">
+        <div class="grid-2">
+          <div class="card"><h2>Média por Item Avaliado</h2><div id="chartItens"></div></div>
+          <div class="card"><h2>Distribuição das Notas</h2><div id="chartDistribuicao"></div></div>
+        </div>
+        <div class="card"><h2>Comparativo por Ano</h2><div class="table-wrap" id="tabelaAnos"></div></div>
+        <div class="card">
+          <h2><span>Sugestões e Reclamações</span><input id="buscaComentario" type="text" placeholder="Buscar comentário..." oninput="renderizarComentarios()" style="max-width:240px; padding:6px 10px; border:1px solid #cbd5e1; border-radius:8px; font-size:13px;"></h2>
+          <div id="listaComentarios"></div>
+        </div>
+      </section>
+
+      <section id="secaoOcorrencias" class="secao">
+        <div class="card"><h2>Registro de Ocorrências</h2><div id="listaOcorrencias"></div></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    // ======== COLE AQUI A MESMA URL DO APP DA WEB DO APPS SCRIPT (TERMINA EM /exec) ========
+    const API_URL = "COLE_SUA_URL_APPS_SCRIPT_AQUI";
+    // ======================================================================================
+
+    const ITENS = [
+      { key: "desjejum", label: "Desjejum" }, { key: "almoco", label: "Almoço" },
+      { key: "lanche", label: "Lanche" }, { key: "jantar", label: "Jantar" },
+      { key: "atendimento", label: "Atendimento" }, { key: "limpeza", label: "Limpeza" }
+    ];
+    let dadosBrutos = null, avalFiltradas = [], ocorFiltradas = [];
+
+    async function carregarDados() {
+      document.getElementById("loadingBox").style.display = "block";
+      document.getElementById("erroBox").style.display = "none";
+      document.getElementById("conteudo").style.display = "none";
+
+      if (!API_URL || !API_URL.startsWith("https://script.google.com/")) {
+        document.getElementById("loadingBox").style.display = "none";
+        const box = document.getElementById("erroBox");
+        box.textContent = "Configure a constante API_URL no arquivo dashboard.html com a URL /exec do seu Apps Script.";
+        box.style.display = "block";
+        return;
+      }
+
+      try {
+        const res = await fetch(API_URL + "?action=dashboard");
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.erro || "Erro ao buscar dados.");
+        dadosBrutos = json;
+        preencherSelect("fAno", json.anos.map(a => ({ val: String(a), label: String(a) })), "Todos os anos");
+        preencherSelect("fSetor", json.setores.map(s => ({ val: norm(s), label: s })), "Todos os setores");
+        preencherSelect("fTurno", json.turnos.map(t => ({ val: norm(t), label: t })), "Todos os turnos");
+        document.getElementById("loadingBox").style.display = "none";
+        document.getElementById("conteudo").style.display = "block";
+        document.getElementById("statusAtualizacao").textContent =
+          `Atualizado às ${new Date(json.geradoEm).toLocaleTimeString("pt-BR")} · ${json.resumoFontes.estrelas} estrelas · ${json.resumoFontes.legado} histórico · ${json.resumoFontes.ocorrencias} ocorrências`;
+        aplicarFiltros();
+      } catch (err) {
+        document.getElementById("loadingBox").style.display = "none";
+        const box = document.getElementById("erroBox");
+        box.textContent = "Erro ao carregar dados: " + (err.message || "tente novamente.");
+        box.style.display = "block";
+      }
+    }
+
+    function preencherSelect(id, itens, labelTodos) {
+      const sel = document.getElementById(id), atual = sel.value;
+      sel.innerHTML = `<option value="TODOS">${labelTodos}</option>` + itens.map(i => `<option value="${esc(i.val)}">${esc(i.label)}</option>`).join("");
+      if ([...sel.options].some(o => o.value === atual)) sel.value = atual;
+    }
+
+    function trocarAba(aba) {
+      document.getElementById("tabAval").classList.toggle("ativa", aba === "avaliacoes");
+      document.getElementById("tabOcor").classList.toggle("ativa", aba === "ocorrencias");
+      document.getElementById("secaoAvaliacoes").classList.toggle("ativa", aba === "avaliacoes");
+      document.getElementById("secaoOcorrencias").classList.toggle("ativa", aba === "ocorrencias");
+      document.getElementById("grupoOrigem").style.display = aba === "avaliacoes" ? "block" : "none";
+      document.getElementById("grupoStatus").style.display = aba === "ocorrencias" ? "block" : "none";
+    }
+
+    function aplicarFiltros() {
+      if (!dadosBrutos) return;
+      const ano = fVal("fAno"), mes = fVal("fMes"), setor = fVal("fSetor"), turno = fVal("fTurno"), origem = fVal("fOrigem"), status = fVal("fStatus");
+      avalFiltradas = dadosBrutos.avaliacoes.filter(a =>
+        (ano === "TODOS" || String(a.ano) === ano) && (mes === "TODOS" || String(a.mes) === mes) &&
+        (setor === "TODOS" || norm(a.setor) === setor) && (turno === "TODOS" || norm(a.turno) === turno) &&
+        (origem === "TODOS" || a.origem === origem)
+      );
+      ocorFiltradas = dadosBrutos.ocorrencias.filter(o =>
+        (ano === "TODOS" || String(o.ano) === ano) && (mes === "TODOS" || String(o.mes) === mes) &&
+        (setor === "TODOS" || norm(o.setor) === setor) && (turno === "TODOS" || norm(o.turno) === turno) &&
+        (status === "TODOS" || o.status === status)
+      );
+      renderKpis(); renderItens(); renderDist(); renderAnos(); renderComentarios(); renderOcorrencias();
+    }
+
+    function renderKpis() {
+      const notas = []; let qE = 0, qL = 0;
+      avalFiltradas.forEach(a => {
+        if (a.origem === "estrelas") qE++; else qL++;
+        ITENS.forEach(i => { if (typeof a[i.key] === "number") notas.push(a[i.key]); });
+      });
+      const m = notas.length ? (notas.reduce((s, n) => s + n, 0) / notas.length).toFixed(2).replace(".", ",") : "—";
+      document.getElementById("kpiMedia").textContent = m === "—" ? "—" : `★ ${m}`;
+      document.getElementById("kpiMediaSub").textContent = notas.length ? `Baseado em ${notas.length} notas` : "Sem notas no filtro";
+      document.getElementById("kpiTotalAval").textContent = avalFiltradas.length;
+      document.getElementById("kpiTotalAvalSub").textContent = `${qE} estrelas · ${qL} histórico`;
+      document.getElementById("kpiTotalOcor").textContent = ocorFiltradas.length;
+      document.getElementById("kpiFotosSub").textContent = `${ocorFiltradas.reduce((s, o) => s + o.qtdFotos, 0)} foto(s) anexada(s)`;
+      document.getElementById("kpiAbertas").textContent = ocorFiltradas.filter(o => o.status !== "Resolvida").length;
+      document.getElementById("kpiResolvidasSub").textContent = `${ocorFiltradas.filter(o => o.status === "Resolvida").length} resolvida(s)`;
+    }
+
+    function renderItens() {
+      const box = document.getElementById("chartItens");
+      if (!avalFiltradas.length) { box.innerHTML = `<div style="color:var(--muted);">Nenhuma avaliação encontrada.</div>`; return; }
+      box.innerHTML = ITENS.map(i => {
+        const vals = avalFiltradas.map(a => a[i.key]).filter(v => typeof v === "number");
+        const m = vals.length ? vals.reduce((s, n) => s + n, 0) / vals.length : 0;
+        return `<div class="bar-row"><strong>${i.label}</strong><div class="bar-track"><div class="bar-fill" style="width:${Math.round(m/5*100)}%; background:${corNota(m)};"></div></div><div class="bar-score">${vals.length ? `★ ${m.toFixed(1).replace(".", ",")}` : "—"}</div></div>`;
+      }).join("");
+    }
+
+    function renderDist() {
+      const box = document.getElementById("chartDistribuicao");
+      const cont = { 5:0, 4:0, 3:0, 2:0, 1:0 }; let tot = 0;
+      avalFiltradas.forEach(a => ITENS.forEach(i => { if (typeof a[i.key] === "number") { cont[Math.min(5, Math.max(1, Math.round(a[i.key])))]++; tot++; } }));
+      if (!tot) { box.innerHTML = `<div style="color:var(--muted);">Sem notas para exibir.</div>`; return; }
+      box.innerHTML = [5,4,3,2,1].map(n => {
+        const p = Math.round(cont[n] / tot * 100);
+        return `<div class="dist-row"><span>${n} ★</span><div class="bar-track"><div class="bar-fill" style="width:${p}%; background:${corNota(n)};"></div></div><span style="text-align:right; color:var(--muted); font-size:12px;">${p}%</span></div>`;
+      }).join("");
+    }
+
+    function renderAnos() {
+      const porAno = {};
+      dadosBrutos.avaliacoes.forEach(a => {
+        if (!porAno[a.ano]) porAno[a.ano] = { aval:0, soma:0, qtd:0, ocor:0 };
+        porAno[a.ano].aval++;
+        ITENS.forEach(i => { if (typeof a[i.key] === "number") { porAno[a.ano].soma += a[i.key]; porAno[a.ano].qtd++; } });
+      });
+      dadosBrutos.ocorrencias.forEach(o => {
+        if (!porAno[o.ano]) porAno[o.ano] = { aval:0, soma:0, qtd:0, ocor:0 };
+        porAno[o.ano].ocor++;
+      });
+      const anos = Object.keys(porAno).map(Number).sort((a, b) => b - a);
+      document.getElementById("tabelaAnos").innerHTML = anos.length
+        ? `<table><thead><tr><th>Ano</th><th>Avaliações</th><th>Média Geral</th><th>Ocorrências</th></tr></thead><tbody>${anos.map(ano => {
+            const x = porAno[ano];
+            return `<tr><td><strong>${ano}</strong></td><td>${x.aval}</td><td>${x.qtd ? `★ ${(x.soma/x.qtd).toFixed(2).replace(".", ",")}` : "—"}</td><td>${x.ocor}</td></tr>`;
+          }).join("")}</tbody></table>`
+        : `<div style="color:var(--muted);">Sem registros ainda.</div>`;
+    }
+
+    function renderComentarios() {
+      const termo = norm(document.getElementById("buscaComentario").value);
+      const list = avalFiltradas.filter(a => a.sugestao && (!termo || norm(a.sugestao).includes(termo) || norm(a.setor).includes(termo))).slice(0, 60);
+      document.getElementById("listaComentarios").innerHTML = list.length
+        ? list.map(c => `<div class="comentario-item"><div class="comentario-meta"><strong>${esc(c.setor || "Sem setor")}</strong><span>${esc(c.turno)}</span><span>${fmtData(c.data)}</span><span class="badge badge-origem">${c.origem === "estrelas" ? "Estrelas" : "Histórico"}</span></div><div>${esc(c.sugestao)}</div></div>`).join("")
+        : `<div style="color:var(--muted);">Nenhum comentário encontrado.</div>`;
+    }
+
+    function renderOcorrencias() {
+      const box = document.getElementById("listaOcorrencias");
+      if (!ocorFiltradas.length) { box.innerHTML = `<div style="color:var(--muted);">Nenhuma ocorrência encontrada.</div>`; return; }
+      box.innerHTML = ocorFiltradas.map(o => {
+        const bs = o.status === "Resolvida" ? "badge-resolvida" : (o.status === "Em andamento" ? "badge-andamento" : "badge-aberta");
+        const bg = o.gravidade === "Alta" ? "badge-alta" : (o.gravidade === "Baixa" ? "badge-baixa" : "badge-media");
+        const fotos = o.fotos.length ? `<div class="fotos-links">${o.fotos.map((u, i) => `<a class="foto-link" href="${esc(u)}" target="_blank" rel="noopener">📷 Foto ${i+1}</a>`).join("")}</div>` : `<div style="font-size:12px; color:var(--muted); margin-bottom:10px;">Sem fotos anexadas.</div>`;
+        return `<div class="ocor-card">
+          <div class="ocor-top"><span class="ocor-proto">${esc(o.protocolo)}</span><div style="display:flex; gap:6px;"><span class="badge ${bg}">${esc(o.gravidade)}</span><span class="badge ${bs}">${esc(o.status)}</span></div></div>
+          <div class="ocor-meta"><strong>${esc(o.categoria)}</strong> · ${esc(o.refeicao)} · ${esc(o.setor)} (${esc(o.turno)}) · ${fmtData(o.data)}</div>
+          <p class="ocor-desc">${esc(o.descricao)}</p>${fotos}
+          <div class="ocor-ctrl">
+            <select id="st-${esc(o.protocolo)}"><option value="Aberta" ${o.status==="Aberta"?"selected":""}>Aberta</option><option value="Em andamento" ${o.status==="Em andamento"?"selected":""}>Em andamento</option><option value="Resolvida" ${o.status==="Resolvida"?"selected":""}>Resolvida</option></select>
+            <input id="ob-${esc(o.protocolo)}" type="text" placeholder="Observação da gestão..." value="${esc(o.observacao)}">
+            <button type="button" class="btn btn-primary" onclick="salvarStatus('${esc(o.protocolo)}', this)">Salvar</button>
+          </div>
+        </div>`;
+      }).join("");
+    }
+
+    async function salvarStatus(protocolo, btn) {
+      const novoStatus = document.getElementById("st-" + protocolo).value;
+      const obs = document.getElementById("ob-" + protocolo).value.trim();
+      btn.disabled = true; btn.textContent = "Salvando...";
+      try {
+        const res = await fetch(API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "status", protocolo, status: novoStatus, observacao: obs })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.erro || "Erro ao salvar.");
+        const alvo = dadosBrutos.ocorrencias.find(o => o.protocolo === protocolo);
+        if (alvo) { alvo.status = novoStatus; alvo.observacao = obs; }
+        aplicarFiltros(); toast(`Protocolo ${protocolo} atualizado.`);
+      } catch (err) { toast("Erro: " + (err.message || "tente novamente.")); }
+      finally { btn.disabled = false; btn.textContent = "Salvar"; }
+    }
+
+    function fVal(id) { return document.getElementById(id).value; }
+    function corNota(n) { return n >= 4.2 ? "#15803d" : n >= 3.3 ? "#0284c7" : n >= 2.5 ? "#d97706" : "#dc2626"; }
+    function fmtData(iso) { if (!iso) return "—"; const d = new Date(iso); return isNaN(d) ? "—" : d.toLocaleString("pt-BR", { dateStyle:"short", timeStyle:"short" }); }
+    function norm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim(); }
+    function esc(s) { return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function toast(msg) { const t = document.getElementById("toast"); t.textContent = msg; t.style.display = "block"; setTimeout(() => t.style.display = "none", 3200); }
+
+    carregarDados();
+  </script>
+</body>
+</html>
