@@ -599,9 +599,8 @@
 
   <main class="container">
     <header class="hero">
-      <span class="hero-eyebrow">Administração · Qualidade de Vida</span>
-      <h1 id="headerTitulo">Alimentação — Avaliação &amp; Ocorrências</h1>
-      <p id="headerSubtitulo">Sua opinião melhora continuamente o nosso refeitório. Escolha uma opção abaixo para começar.</p>
+      <h1 id="headerTitulo">Avaliação &amp; Ocorrências</h1>
+      <p id="headerSubtitulo">Escolha uma opção abaixo.</p>
     </header>
 
     <!-- TELA INICIAL -->
@@ -614,9 +613,8 @@
             </svg>
           </div>
           <div>
-            <span class="choice-tag">Rápido · 30 seg</span>
-            <div class="choice-title">Fazer uma Avaliação</div>
-            <div class="choice-desc">Avalie de 1 a 5 estrelas o Desjejum, Almoço, Lanche, Jantar, Atendimento e Limpeza.</div>
+            <div class="choice-title">Avaliar Refeitório</div>
+            <div class="choice-desc">Notas de 1 a 5 estrelas</div>
           </div>
           <span class="choice-arrow" aria-hidden="true">›</span>
         </button>
@@ -630,18 +628,11 @@
             </svg>
           </div>
           <div>
-            <span class="choice-tag">Com protocolo</span>
-            <div class="choice-title">Registrar uma Ocorrência</div>
-            <div class="choice-desc">Relate algum problema com fotos direto da câmera para tratativa da equipe ADM.</div>
+            <div class="choice-title">Registrar Ocorrência</div>
+            <div class="choice-desc">Relatar problema com foto</div>
           </div>
           <span class="choice-arrow" aria-hidden="true">›</span>
         </button>
-      </div>
-
-      <div class="trust-row">
-        <div class="trust-item"><strong>1–5 ★</strong>Notas simples</div>
-        <div class="trust-item"><strong>Fotos</strong>Compressão auto</div>
-        <div class="trust-item"><strong>Protocolo</strong>Follow-up ADM</div>
       </div>
     </section>
 
@@ -781,11 +772,6 @@
         </div>
       </div>
     </section>
-
-    <footer class="footer">
-      <strong>GREE Electric Appliances</strong><br>
-      Canal oficial de avaliação e ocorrências — V.V Refeições
-    </footer>
   </main>
 
   <script>
@@ -843,8 +829,8 @@
         s.textContent = "Obrigado por ajudar a manter a qualidade do refeitório.";
       } else {
         document.getElementById("telaInicio").classList.add("ativa");
-        t.textContent = "Alimentação — Avaliação & Ocorrências";
-        s.textContent = "Sua opinião melhora continuamente o nosso refeitório. Escolha uma opção abaixo para começar.";
+        t.textContent = "Avaliação & Ocorrências";
+        s.textContent = "Escolha uma opção abaixo.";
       }
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
