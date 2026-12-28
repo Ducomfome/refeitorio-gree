@@ -961,7 +961,7 @@
         const res = await enviarApi({ action: "avaliacao", setor, turno: turnoEl.value, ...notasSelecionadas, sugestao: document.getElementById("avSugestao").value.trim() });
         document.getElementById("formAvaliacao").reset();
         ITENS_AVALIACAO.forEach(i => definirNota(i.key, ""));
-        mostrarSucesso("Avaliação registrada!", "Obrigado por contribuir para a melhoria da alimentação na Gree.", res.id || "");
+        mostrarSucesso("Avaliação registrada!", "Obrigado por contribuir para a melhoria da alimentação na Gree.", "");
       } catch (err) {
         mostrarErro("erroAval", err.message || "Falha ao enviar. Verifique sua conexão.");
       } finally { btn.disabled = false; btn.textContent = "Enviar Avaliação"; }
