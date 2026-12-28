@@ -827,9 +827,9 @@
           <div class="campo" id="wrap-avTurno">
             <span class="label">Qual seu Turno? <span class="req" aria-hidden="true">*</span></span>
             <div class="chips chips-group-box" role="radiogroup" aria-label="Turno">
-              <label class="chip-label"><input type="radio" name="avTurno" value="Comercial" onchange="limparErroCampo('avTurno')"><span class="chip-pill">Comercial</span></label>
-              <label class="chip-label"><input type="radio" name="avTurno" value="2º Turno" onchange="limparErroCampo('avTurno')"><span class="chip-pill">2º Turno</span></label>
-              <label class="chip-label"><input type="radio" name="avTurno" value="3º Turno" onchange="limparErroCampo('avTurno')"><span class="chip-pill">3º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="avTurno" value="Comercial" onchange="limparErroCampo('avTurno');aplicarTravaTurnoAvaliacao()"><span class="chip-pill">Comercial</span></label>
+              <label class="chip-label"><input type="radio" name="avTurno" value="2º Turno" onchange="limparErroCampo('avTurno');aplicarTravaTurnoAvaliacao()"><span class="chip-pill">2º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="avTurno" value="3º Turno" onchange="limparErroCampo('avTurno');aplicarTravaTurnoAvaliacao()"><span class="chip-pill">3º Turno</span></label>
             </div>
             <div class="campo-erro" id="err-avTurno" role="alert" hidden></div>
           </div>
@@ -839,9 +839,12 @@
           <div class="section-head">
             <div>
               <strong>Avalie os itens utilizados</strong>
-              <div style="font-size:12px; color:var(--muted); margin-top:2px;">Pule os itens que não utilizou hoje</div>
+              <div id="avNotasSub" style="font-size:12px; color:var(--muted); margin-top:2px;">Selecione seu turno para liberar as refeições correspondentes</div>
             </div>
-            <span class="progress-pill" id="progressoNotas">0 de 6</span>
+            <span class="progress-pill" id="progressoNotas">0 de 8</span>
+          </div>
+          <div id="avTurnoAviso" style="padding:14px 16px;font-size:13px;color:var(--muted);background:#f8fafc;border-bottom:1px solid var(--border-soft);">
+            Selecione seu <strong>Turno</strong> acima para exibir apenas as refeições disponíveis para você.
           </div>
           <div id="listaEstrelas"></div>
           <div style="padding:0 16px 12px;" class="campo-erro" id="err-avNotas" role="alert" hidden></div>
@@ -881,22 +884,24 @@
           <div class="campo" id="wrap-ocTurno">
             <span class="label">Turno <span class="req" aria-hidden="true">*</span></span>
             <div class="chips chips-group-box" role="radiogroup" aria-label="Turno da ocorrência">
-              <label class="chip-label"><input type="radio" name="ocTurno" value="Comercial" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">Comercial</span></label>
-              <label class="chip-label"><input type="radio" name="ocTurno" value="2º Turno" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">2º Turno</span></label>
-              <label class="chip-label"><input type="radio" name="ocTurno" value="3º Turno" onchange="limparErroCampo('ocTurno')"><span class="chip-pill">3º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="ocTurno" value="Comercial" onchange="limparErroCampo('ocTurno');aplicarTravaTurnoOcorrencia()"><span class="chip-pill">Comercial</span></label>
+              <label class="chip-label"><input type="radio" name="ocTurno" value="2º Turno" onchange="limparErroCampo('ocTurno');aplicarTravaTurnoOcorrencia()"><span class="chip-pill">2º Turno</span></label>
+              <label class="chip-label"><input type="radio" name="ocTurno" value="3º Turno" onchange="limparErroCampo('ocTurno');aplicarTravaTurnoOcorrencia()"><span class="chip-pill">3º Turno</span></label>
             </div>
             <div class="campo-erro" id="err-ocTurno" role="alert" hidden></div>
           </div>
 
           <div class="campo">
             <span class="label">Refeição / Local</span>
-            <div class="refeicao-grid" role="radiogroup" aria-label="Refeição ou local">
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Desjejum"><span class="refeicao-pill"><span>Desjejum</span></span></label>
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Almoço" checked><span class="refeicao-pill"><span>Almoço</span></span></label>
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Lanche"><span class="refeicao-pill"><span>Lanche</span></span></label>
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Jantar"><span class="refeicao-pill"><span>Jantar</span></span></label>
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Área do Refeitório"><span class="refeicao-pill"><span>Refeitório</span></span></label>
-              <label class="chip-label"><input type="radio" name="ocRefeicao" value="Outro"><span class="refeicao-pill"><span>Outro</span></span></label>
+            <div class="refeicao-grid" role="radiogroup" aria-label="Refeição ou local" id="ocRefeicaoGrid">
+              <label class="chip-label" data-ref-key="desjejum"><input type="radio" name="ocRefeicao" value="Desjejum"><span class="refeicao-pill"><span>Desjejum</span></span></label>
+              <label class="chip-label" data-ref-key="almoco"><input type="radio" name="ocRefeicao" value="Almoço" checked><span class="refeicao-pill"><span>Almoço</span></span></label>
+              <label class="chip-label" data-ref-key="sopa"><input type="radio" name="ocRefeicao" value="Sopa"><span class="refeicao-pill"><span>Sopa</span></span></label>
+              <label class="chip-label" data-ref-key="sobremesa"><input type="radio" name="ocRefeicao" value="Sobremesa"><span class="refeicao-pill"><span>Sobremesa</span></span></label>
+              <label class="chip-label" data-ref-key="lanche"><input type="radio" name="ocRefeicao" value="Lanche"><span class="refeicao-pill"><span id="ocLancheLabel">Lanche</span></span></label>
+              <label class="chip-label" data-ref-key="jantar"><input type="radio" name="ocRefeicao" value="Jantar"><span class="refeicao-pill"><span>Jantar</span></span></label>
+              <label class="chip-label" data-ref-key="refeitorio"><input type="radio" name="ocRefeicao" value="Área do Refeitório"><span class="refeicao-pill"><span>Refeitório</span></span></label>
+              <label class="chip-label" data-ref-key="outro"><input type="radio" name="ocRefeicao" value="Outro"><span class="refeicao-pill"><span>Outro</span></span></label>
             </div>
           </div>
 
@@ -988,11 +993,19 @@
     const ITENS_AVALIACAO = [
       { key: "desjejum",    titulo: "Desjejum" },
       { key: "almoco",      titulo: "Almoço" },
+      { key: "sopa",        titulo: "Sopa" },
+      { key: "sobremesa",   titulo: "Sobremesa" },
       { key: "lanche",      titulo: "Lanche" },
       { key: "jantar",      titulo: "Jantar" },
       { key: "atendimento", titulo: "Atendimento dos Funcionários" },
       { key: "limpeza",     titulo: "Limpeza e Organização" }
     ];
+
+    const BLOQUEIOS_POR_TURNO = {
+      "Comercial": ["jantar"],
+      "2º Turno": ["desjejum", "almoco"],
+      "3º Turno": ["almoco", "jantar", "sopa", "sobremesa"]
+    };
 
     const CATEGORIAS_OCOR = [
       { val: "Qualidade da Refeição",  label: "Qualidade",   ico: '<path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 8h10c0-3 2-5 2-8a7 7 0 0 0-7-7z"/><path d="M9 21h6"/>' },
@@ -1214,6 +1227,8 @@
       });
       const show = Boolean(setor || turno);
       document.querySelectorAll(".memoria-banner").forEach(b => { b.hidden = !show; });
+      aplicarTravaTurnoAvaliacao();
+      aplicarTravaTurnoOcorrencia();
     }
 
     function limparPerfilLocal() {
@@ -1227,7 +1242,71 @@
       });
       document.querySelectorAll('input[name="avTurno"], input[name="ocTurno"]').forEach(r => { r.checked = false; });
       document.querySelectorAll(".memoria-banner").forEach(b => { b.hidden = true; });
+      aplicarTravaTurnoAvaliacao();
+      aplicarTravaTurnoOcorrencia();
       anunciarStatus("Setor e turno salvos foram limpos.");
+    }
+
+    function obterItensVisiveisPorTurno(turno) {
+      if (!turno) return [];
+      const bloq = BLOQUEIOS_POR_TURNO[turno] || [];
+      return ITENS_AVALIACAO.filter(i => !bloq.includes(i.key));
+    }
+
+    function labelLanchePorTurno(turno) {
+      if (turno === "3º Turno") return "Lanche (3º Turno)";
+      if (turno === "Comercial" || turno === "2º Turno") return "Lanche (Comercial / 2º Turno)";
+      return "Lanche";
+    }
+
+    function aplicarTravaTurnoAvaliacao() {
+      const turnoEl = document.querySelector('input[name="avTurno"]:checked');
+      const turno = turnoEl ? turnoEl.value : "";
+      const bloq = turno ? (BLOQUEIOS_POR_TURNO[turno] || []) : ITENS_AVALIACAO.map(i => i.key);
+      const aviso = document.getElementById("avTurnoAviso");
+      const sub = document.getElementById("avNotasSub");
+      if (aviso) aviso.hidden = Boolean(turno);
+      if (sub) {
+        sub.textContent = turno
+          ? "Pule os itens que não utilizou hoje"
+          : "Selecione seu turno para liberar as refeições correspondentes";
+      }
+
+      ITENS_AVALIACAO.forEach(item => {
+        const card = document.getElementById("rcard-" + item.key);
+        if (!card) return;
+        const oculto = !turno || bloq.includes(item.key);
+        card.hidden = oculto;
+        if (oculto && notasSelecionadas[item.key] !== "") {
+          definirNota(item.key, "");
+        }
+        if (item.key === "lanche") {
+          const ttl = card.querySelector(".rating-title");
+          if (ttl) ttl.textContent = labelLanchePorTurno(turno);
+        }
+      });
+      atualizarProgressoNotas();
+    }
+
+    function aplicarTravaTurnoOcorrencia() {
+      const turnoEl = document.querySelector('input[name="ocTurno"]:checked');
+      const turno = turnoEl ? turnoEl.value : "";
+      const bloq = turno ? (BLOQUEIOS_POR_TURNO[turno] || []) : [];
+      const lancheLbl = document.getElementById("ocLancheLabel");
+      if (lancheLbl) lancheLbl.textContent = turno === "3º Turno" ? "Lanche (3º)" : (turno ? "Lanche (Com./2º)" : "Lanche");
+
+      document.querySelectorAll('#ocRefeicaoGrid [data-ref-key]').forEach(lbl => {
+        const rk = lbl.getAttribute("data-ref-key");
+        const oculto = bloq.includes(rk);
+        lbl.hidden = oculto;
+        const inp = lbl.querySelector('input[name="ocRefeicao"]');
+        if (oculto && inp && inp.checked) {
+          inp.checked = false;
+          const fallback = document.querySelector('#ocRefeicaoGrid [data-ref-key="lanche"] input') ||
+            document.querySelector('#ocRefeicaoGrid [data-ref-key="refeitorio"] input');
+          if (fallback) fallback.checked = true;
+        }
+      });
     }
 
     function preSelecionarRefeicaoPorHora() {
@@ -1312,8 +1391,13 @@
     }
 
     function atualizarProgressoNotas() {
-      const n = Object.values(notasSelecionadas).filter(v => v !== "").length;
-      document.getElementById("progressoNotas").textContent = `${n} de ${ITENS_AVALIACAO.length}`;
+      const turnoEl = document.querySelector('input[name="avTurno"]:checked');
+      const turno = turnoEl ? turnoEl.value : "";
+      const visiveis = obterItensVisiveisPorTurno(turno);
+      const total = visiveis.length || ITENS_AVALIACAO.length;
+      const n = visiveis.filter(i => notasSelecionadas[i.key] !== "").length;
+      const el = document.getElementById("progressoNotas");
+      if (el) el.textContent = turno ? `${n} de ${total}` : `0 de ${total}`;
     }
 
     // ==================== FOTOS (COMPRESSÃO SILENCIOSA) ====================
