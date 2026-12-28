@@ -1042,6 +1042,12 @@
       "3º Turno": ["almoco", "jantar", "sopa", "sobremesa"]
     };
 
+    const ORDEM_POR_TURNO = {
+      "Comercial": ["desjejum", "almoco", "sopa", "sobremesa", "lanche", "atendimento", "limpeza"],
+      "2º Turno": ["lanche", "jantar", "sopa", "sobremesa", "atendimento", "limpeza"],
+      "3º Turno": ["lanche", "desjejum", "atendimento", "limpeza"]
+    };
+
     const CATEGORIAS_OCOR = [
       { val: "Qualidade da Refeição",  label: "Qualidade",   ico: '<path d="M12 2a7 7 0 0 0-7 7c0 3 2 5 2 8h10c0-3 2-5 2-8a7 7 0 0 0-7-7z"/><path d="M9 21h6"/>' },
       { val: "Corpo Estranho",         label: "Corpo Estranho", ico: '<circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>' },
@@ -1262,6 +1268,10 @@
 
     function obterItensVisiveisPorTurno(turno) {
       if (!turno) return [];
+      const ordem = ORDEM_POR_TURNO[turno];
+      if (ordem) {
+        return ordem.map(k => ITENS_AVALIACAO.find(i => i.key === k)).filter(Boolean);
+      }
       const bloq = BLOQUEIOS_POR_TURNO[turno] || [];
       return ITENS_AVALIACAO.filter(i => !bloq.includes(i.key));
     }
@@ -1276,6 +1286,8 @@
       const turnoEl = document.querySelector('input[name="avTurno"]:checked');
       const turno = turnoEl ? turnoEl.value : "";
       const bloq = turno ? (BLOQUEIOS_POR_TURNO[turno] || []) : ITENS_AVALIACAO.map(i => i.key);
+      const container = document.getElementById("listaEstrelas");
+      const ordem = (turno && ORDEM_POR_TURNO[turno]) ? ORDEM_POR_TURNO[turno] : ITENS_AVALIACAO.map(i => i.key);
       const aviso = document.getElementById("avTurnoAviso");
       const sub = document.getElementById("avNotasSub");
       if (aviso) aviso.hidden = Boolean(turno);
@@ -1283,6 +1295,15 @@
         sub.textContent = turno
           ? "Pule os itens que não utilizou hoje"
           : "Selecione seu turno para liberar as refeições correspondentes";
+      }
+
+      // Reordena os cards no DOM conforme a sequência real do turno
+      if (container) {
+        const todas = [...ordem, ...ITENS_AVALIACAO.map(i => i.key).filter(k => !ordem.includes(k))];
+        todas.forEach(k => {
+          const card = document.getElementById("rcard-" + k);
+          if (card) container.appendChild(card);
+        });
       }
 
       ITENS_AVALIACAO.forEach(item => {
@@ -1305,8 +1326,17 @@
       const turnoEl = document.querySelector('input[name="ocTurno"]:checked');
       const turno = turnoEl ? turnoEl.value : "";
       const bloq = turno ? (BLOQUEIOS_POR_TURNO[turno] || []) : [];
+      const grid = document.getElementById("ocRefeicaoGrid");
       const lancheLbl = document.getElementById("ocLancheLabel");
       if (lancheLbl) lancheLbl.textContent = turno === "3º Turno" ? "Lanche (3º)" : (turno ? "Lanche (Com./2º)" : "Lanche");
+
+      if (grid && turno && ORDEM_POR_TURNO[turno]) {
+        const ordRef = [...ORDEM_POR_TURNO[turno].filter(k => k !== "atendimento" && k !== "limpeza"), "refeitorio", "outro"];
+        ordRef.forEach(rk => {
+          const lbl = grid.querySelector(`[data-ref-key="${rk}"]`);
+          if (lbl) grid.appendChild(lbl);
+        });
+      }
 
       document.querySelectorAll('#ocRefeicaoGrid [data-ref-key]').forEach(lbl => {
         const rk = lbl.getAttribute("data-ref-key");
