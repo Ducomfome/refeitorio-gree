@@ -857,9 +857,7 @@
 
           <div class="campo" id="wrap-avSetor">
             <label class="label" for="avSetor">Qual seu Setor? <span class="req" aria-hidden="true">*</span></label>
-            <input id="avSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Toque abaixo ou digite..." aria-describedby="err-avSetor" oninput="aoDigitarSetor('avSetor')">
-            <div class="setor-chips" id="chips-avSetor" role="group" aria-label="Sugestões de setor"></div>
-            <div class="setor-custom-note" id="custom-avSetor" hidden></div>
+            <input id="avSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Digite seu setor..." aria-describedby="err-avSetor" oninput="aoDigitarSetor('avSetor')">
             <div class="campo-erro" id="err-avSetor" role="alert" hidden></div>
           </div>
 
@@ -914,9 +912,7 @@
 
           <div class="campo" id="wrap-ocSetor">
             <label class="label" for="ocSetor">Setor <span class="req" aria-hidden="true">*</span></label>
-            <input id="ocSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Toque abaixo ou digite..." aria-describedby="err-ocSetor" oninput="aoDigitarSetor('ocSetor')">
-            <div class="setor-chips" id="chips-ocSetor" role="group" aria-label="Sugestões de setor"></div>
-            <div class="setor-custom-note" id="custom-ocSetor" hidden></div>
+            <input id="ocSetor" type="text" autocomplete="off" enterkeyhint="done" placeholder="Digite seu setor..." aria-describedby="err-ocSetor" oninput="aoDigitarSetor('ocSetor')">
             <div class="campo-erro" id="err-ocSetor" role="alert" hidden></div>
           </div>
 
@@ -1200,31 +1196,9 @@
     });
 
     // ==================== SETORES INTELIGENTES + LOCALSTORAGE ====================
-    function renderizarChipsSetor(inputId) {
-      const box = document.getElementById("chips-" + inputId);
-      const customNote = document.getElementById("custom-" + inputId);
-      const inp = document.getElementById(inputId);
-      if (!box || !inp) return;
-
-      const val = inp.value.trim();
-      const q = norm(val);
-      const matches = q ? SETORES_GREE.filter(s => norm(s).includes(q)) : SETORES_GREE;
-      const exato = SETORES_GREE.some(s => norm(s) === q);
-
-      box.innerHTML = matches.map(s =>
-        `<button type="button" class="setor-chip ${norm(s) === q ? 'ativo' : ''}" onclick="selecionarSetor('${inputId}', '${s.replace(/'/g, "\\'")}')">${s}</button>`
-      ).join("");
-
-      if (val && !exato) {
-        customNote.textContent = `✓ Setor informado: ${val}`;
-        customNote.hidden = false;
-      } else {
-        customNote.hidden = true;
-      }
-    }
+    function renderizarChipsSetor() {}
 
     function aoDigitarSetor(inputId) {
-      renderizarChipsSetor(inputId);
       limparErroCampo(inputId);
     }
 
